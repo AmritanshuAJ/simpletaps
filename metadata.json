@@ -1,0 +1,6 @@
+{
+  "name": "SimpleTaps",
+  "description": "Simple solutions to your everyday phone problems.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
