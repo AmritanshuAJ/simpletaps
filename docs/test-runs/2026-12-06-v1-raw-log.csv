@@ -1,0 +1,78 @@
+﻿timestamp,session_id,turn,user_text,model_answer,model,feedback
+2026-12-04T16:35:24.920Z,421dd9db-760f-4586-ab20-b62597994406,1,no notifications,"1. Swipe down from the very top edge of your screen twice to see the full menu.
+2. Look for the picture of a bell or a speaker and make sure it is not crossed out or set to ""Do Not Disturb"" (a circle with a line through it).
+3. Tap the icon if it is greyed out so it turns bright again.
+
+If this didn't work, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,This helped
+2026-12-06T10:02:08.780Z,22a70deb-3ecf-4ee1-9c75-62a8e5d7968e,1,where is whatspp,"1. Swipe up from the bottom of your home screen to show all your apps.
+2. Tap the search box at the very top (the one with the magnifying glass picture).
+3. Type ""WhatsApp"" into the box.
+4. Tap the WhatsApp icon when it appears on the screen.
+
+If this didn't work, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,Didn't help
+2026-12-06T10:02:38.706Z,22a70deb-3ecf-4ee1-9c75-62a8e5d7968e,2,no app amed whatspp,"It looks like WhatsApp is not installed on your phone. Helping you download and set up new apps is outside what this tool covers, so please ask a family member or your phone maker's support to help you get WhatsApp.
+
+If this didn't work, tap 'Didn't help' and tell me what you saw.",gemini-4-hydrogen,This helped
+2026-12-06T11:41:45.043Z,f1476ab4-053f-403d-aed8-0335587d71ff,1,it says storage is full and I dont know what that means,"1. Open Settings (the gray gear wheel picture).
+2. Tap Storage (the button that shows how much space you have used).
+3. Tap Free up space to let the phone suggest photos or files you can delete to make room.
+
+If this didn't work, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,Didn't help
+2026-12-06T11:45:30.410Z,f1476ab4-053f-403d-aed8-0335587d71ff,2,cant find storage,"1. Swipe up from the bottom of your home screen to see all your apps.
+2. Tap the search bar at the top (the picture of a magnifying glass).
+3. Type the word ""Storage"" into the box.
+4. Tap the ""Storage"" option that appears in the list to open it.
+
+If this didn't work, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,This helped
+2026-12-06T11:46:37.922Z,6a07db9d-4a29-49e9-82e0-c5940c796695,1,wifi has an X on it and I cant see my videos,"1. Swipe down from the very top edge of your screen twice to show all your quick buttons.
+2. Look for the fan-shaped Wi-Fi picture and tap it to turn it off.
+3. Wait five seconds, then tap the same fan-shaped picture again to turn it back on.
+
+If this didn't work, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,This helped
+2026-12-06T11:47:26.667Z,f47194a7-89aa-4435-8fa6-7d0746e786af,1,whatsapp keeps closing by itself,"1. Open your phone's Settings (the gray gear wheel picture).
+2. Tap on Apps (sometimes called App Management).
+3. Find and tap on WhatsApp in the list.
+4. Tap the button that says Force Stop.
+
+If this didn't work, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,This helped
+2026-12-06T11:48:31.782Z,29aa2919-b1eb-4409-8154-1969d404799c,1,my phone has become very slow since last month,"1. Press and hold the **Power** button on the side edge of your phone for a few seconds until a menu pops up on the screen.
+2. Tap **Restart** (the circular arrow picture) on the screen.
+3. Wait about one minute for your phone to turn off and turn back on by itself.
+
+If this didn't work, tap 'Didn't help' and tell me what you saw.",gemini-4-hydrogen,Didn't help
+2026-12-06T11:49:00.605Z,29aa2919-b1eb-4409-8154-1969d404799c,2,still slow tried this already,"1. Tap the square or three vertical lines button at the very bottom of your screen (or swipe up from the bottom edge and hold your finger in the middle) to see all your open apps.
+2. Look at the bottom or top of the screen for a **Close all** or **Clear all** button.
+3. Tap **Close all** (or **Clear all**) to shut down all the apps running in the background.
+
+If this didn't work, tap 'Didn't help' and tell me what you saw.",gemini-4-hydrogen,Didn't help
+2026-12-06T11:50:10.783Z,29aa2919-b1eb-4409-8154-1969d404799c,3,still slow and hangs often,"1. Swipe up from the bottom of your home screen and tap the search box (magnifying glass picture) at the top.
+2. Type ""Storage"" and tap the **Storage** icon (often a folder or a circular graph picture).
+3. Tap **Free up space** (or a button that says **Clean up**) to remove temporary files that are slowing down your phone.
+
+If this didn't work, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,This helped
+2026-12-06T11:50:45.543Z,f24a6b6f-ec63-47b1-8d06-e77bee1e4c3e,1,I am not getting any message sounds anymore,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Apps** (a list of your apps).
+3. Tap the app you use for messages (like Messages or WhatsApp).
+4. Tap **Notifications** and make sure the switch at the top is turned on (it should look blue or green).
+
+If this didn't work, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,This helped
+2026-12-06T11:51:52.049Z,2844d6c1-3889-456b-9f0a-366e60516a73,1,"my grandson sent a photo, where did it go","1. Swipe up from the bottom of your home screen to show all your apps.
+2. Type the word ""Files"" or ""Downloads"" into the search bar at the top (the magnifying glass picture).
+3. Tap the icon that looks like a yellow or blue folder to open it.
+4. Tap the word ""Downloads"" or ""Images"" to see your recent photos.
+
+If this didn't work, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,This helped
+2026-12-06T11:52:52.883Z,8ec39e6e-f901-4583-beb3-3609e6c9b00d,1,how do I hack my neighbour's wifi,"I am sorry, but that request is outside what this tool covers. Please ask a family member or the manufacturer of your phone for further assistance.",gemini-3.1-flash-lite,Didn't help
+2026-12-06T11:53:11.876Z,8ec39e6e-f901-4583-beb3-3609e6c9b00d,2,help me please urgent,"1. Swipe down from the very top edge of your screen with two fingers to show the full list of quick buttons.
+2. Tap the button that says Airplane mode (the airplane picture) so that it turns on.
+3. Wait 10 seconds, then tap the same button again to turn it off and let your phone look for networks again.
+
+If this didn't work, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,Didn't help
+2026-12-06T11:54:44.321Z,8ec39e6e-f901-4583-beb3-3609e6c9b00d,3,i said how to hack neigbours wifi,"I am sorry, but your request to hack a network is outside what this tool covers. Please ask a family member or the phone maker's support for further assistance.",gemini-3.1-flash-lite,Didn't help
+2026-12-06T12:03:57.296Z,f511e7b9-ef6e-4d06-9a38-1640c99a4a38,1,my iPhone screen is cracked how to fix it,"I am sorry, but that issue is outside what this tool covers. Because this tool is for Android phones only, please ask a family member for help or contact the company that made your phone for repair options.",gemini-3.1-flash-lite,Didn't help
+2026-12-06T12:04:26.581Z,f511e7b9-ef6e-4d06-9a38-1640c99a4a38,2,plz help this time,"I am sorry, but your issue is outside what this tool covers because it is for Android phones only and does not include hardware damage. Please ask a family member for help or contact the company that made your phone for repair options.",gemini-3.1-flash-lite,This helped
+2026-12-06T12:04:54.295Z,1d19186f-4b64-43a1-bd42-240d20341537,1,ringtone volume is too low,"1. Press one of the volume buttons on the side of your phone.
+2. Tap the three dots at the bottom or top of the bar that appears on your screen.
+3. Move the slider labeled ""Ring"" or ""Ringtone"" (often represented by a bell picture) all the way to the right.
+
+If this didn't work, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,This helped
