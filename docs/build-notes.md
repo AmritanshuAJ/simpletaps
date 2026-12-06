@@ -8,7 +8,7 @@
 
 SimpleTaps gives non-technical people, such as parents and grandparents, large-font, jargon-free numbered steps to fix common Android phone problems without calling a family member.
 
-![SimpleTaps interface preview](docs/assets/image.png)
+![SimpleTaps interface preview](assets/image.png)
 
 ## Tool and model
 
