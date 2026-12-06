@@ -1,0 +1,43 @@
+# SimpleTaps: Project Spec
+
+Simple solutions to your everyday phone problems.
+
+## Purpose
+The user types a tech problem in their own words (possibly frustrated, vague, jargon-free). The app returns one simple fix as a short numbered list of plain-language steps. Users are non-technical people, for example parents and grandparents who currently call a family member for help.
+
+## Scope and output rules: see the prompt file
+The scope (Android only, seven categories, out-of-scope handling) and the output rules (one fix at a time, step format, plain words, closing line, forbidden suggestions) live **only** in `prompts/`. Current version: **v1** (`prompts/v1.txt`).
+
+- These are the parts that change as I talk to Google AI Studio, so they are not copied here. A copy would drift out of date.
+- The text in `server.ts` must match the current prompt file exactly.
+- To change them: create `prompts/vN+1.txt`, update `server.ts` and the `PROMPT_VERSION` constant, rerun the tests (`docs/test-runs/`), and add a row to the run history.
+
+## UI requirements
+- One text box and one big "Help me" button.
+- Answer shown as a numbered list, in large readable text (at least 20px), high contrast, usable on a narrow phone screen.
+- Two buttons under the answer: "This helped" and "Didn't help". (v1 behaviour; the helped metric is under review, see test run v1.)
+- A "New question" button.
+- The full conversation stays visible in order until the problem is marked solved or a new question starts.
+- A "Download log" button.
+- Name shown as plain text at the top, no logo.
+
+## Follow-up behaviour (harness)
+- Follow-ups carry the full conversation and restate the original problem neutrally. They do not tell the model to "fix" or "stay on" the problem, so an out-of-scope request cannot turn into an in-scope one.
+
+## Logging
+- Browser localStorage plus CSV download.
+- Fields: `timestamp, session_id, turn, user_text, model_answer, model, prompt_version, feedback`.
+- `model` is the model that actually produced the answer.
+- Step 3 adds Google Sheets logging.
+
+## Out of scope for v1
+Accounts, voice input, iOS, multiple phone brands, installing apps.
+
+## Working rules for the AI builder
+These rules are given to the AI builder at the start of each session by pasting them into the AI Studio chat.
+- One change per request. Say what changed and in which files.
+- Do not add features or dependencies that were not asked for.
+- Do not change the model, timeouts or fallback behaviour unless asked. Report problems you see.
+- Never put keys, tokens or webhook URLs in committed code. Use placeholders.
+- When you say something is fixed or verified, say how you checked it. If you did not run it, say so.
+- Do not call a build ready until the dev server is running and the preview loads.
