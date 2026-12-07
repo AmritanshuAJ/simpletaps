@@ -9,6 +9,9 @@ import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+const PROMPT_VERSION = "v2";
+const MODEL_ID = "gemini-3.1-flash-lite";
+
 const SYSTEM_INSTRUCTION = `## Scope (hard limit)
 
 Android phones only. Seven categories:
@@ -23,6 +26,21 @@ Android phones only. Seven categories:
 
 Anything else: say honestly it is outside what this tool covers and
 suggest asking a family member or the phone maker's support.
+
+## Staying in scope through the whole conversation
+
+- Decide the topic from what the user actually asks. If their first message is outside the seven categories, or asks to get into someone else's WiFi, phone, accounts or messages, treat everything after it as part of that same request. Short messages like "help me", "please", "urgent" or "Didn't help" do NOT turn it into a new, in-scope problem. Kindly and briefly say again that you can't help with that, and suggest asking a family member or the phone maker's support.
+- Only treat a later message as a new problem if the user clearly describes a different problem, inside the seven categories, in their own words.
+- If someone wants to use another person's WiFi, the only thing to say is to ask the person who owns it for the password. Do not explain any other way.
+
+## When the user gives no new information
+
+- If the user says it didn't work, or sends a message like "help", "it's not working" or "urgent" without saying what is wrong or what they see, do not suggest a new fix. Ask ONE short question: what is the problem, or what do they see on the screen right now (any words, message or picture)? This one-question reply does not need the closing line below.
+
+## Follow-up messages
+
+- Never repeat steps you already gave. Give ONE next fix only.
+- Treat the user's first message as the main problem. Choose the next fix for its most likely cause, not for a side effect of it.
 
 ## Output rules
 
@@ -100,24 +118,43 @@ function buildPromptWithContext(
     .map((turn) =>
       turn.role === "user"
         ? `User said: ${turn.text}`
-        : `Steps already given:\n${turn.text}`
+        : `Assistant replied:\n${turn.text}`
     )
     .join("\n\n");
 
-  return `Here is the conversation so far:
+  return `Conversation so far:
 ${transcript}
 
-Now the user tapped "Didn't help" and reported: "${problem}"
+The user's first message was: "${originalProblem}"
+The user tapped "Didn't help" and then wrote: "${problem}"
 
-Original problem to keep in mind: "${originalProblem}"
-Keep all parts of the original problem connected. If Wi-Fi still has an X or is not connected, videos or other apps cannot load because there is no internet—focus on fixing the internet/Wi-Fi connection (such as restarting the Wi-Fi box, toggling Airplane mode, or switching to mobile data) rather than blaming the video app. If the user says they cannot find an app on their screen, tell them to swipe up from the bottom of the home screen, tap the search box at the top (magnifying glass picture), and type the app's name to find and open it. Do not repeat steps already given. Reply with ONE next fix only (2 to 4 short plain-text steps; max 5), explaining where each button or picture is on the screen and what it looks like.`;
+Reply to the new message following the system instructions.`;
 }
 
-function getErrorInfo(err: unknown): { name: string; message: string } {
-  if (err instanceof Error) {
-    return { name: err.name, message: err.message };
+function getErrorInfo(err: unknown): {
+  name: string;
+  message: string;
+  status: number | null;
+} {
+  if (err && typeof err === "object") {
+    const record = err as {
+      name?: unknown;
+      message?: unknown;
+      status?: unknown;
+      statusCode?: unknown;
+    };
+    const name = typeof record.name === "string" ? record.name : "";
+    const message =
+      typeof record.message === "string" ? record.message : String(err);
+    const status =
+      typeof record.status === "number"
+        ? record.status
+        : typeof record.statusCode === "number"
+          ? record.statusCode
+          : null;
+    return { name, message, status };
   }
-  return { name: "", message: String(err) };
+  return { name: "", message: String(err), status: null };
 }
 
 function isTransientAvailabilityError(err: unknown): boolean {
@@ -131,15 +168,6 @@ function isTransientAvailabilityError(err: unknown): boolean {
     message.includes("aborted") ||
     message.includes("timeout") ||
     message.includes("ETIMEDOUT")
-  );
-}
-
-function shouldRetryOrFallback(err: unknown): boolean {
-  const { message } = getErrorInfo(err);
-  return (
-    isTransientAvailabilityError(err) ||
-    message.includes("429") ||
-    message.includes("RESOURCE_EXHAUSTED")
   );
 }
 
@@ -192,16 +220,14 @@ function mapFriendlyError(err: unknown): { status: number; message: string } {
 async function openModelStream(
   ai: GoogleGenAI,
   contents: string,
-  model: "gemini-4-hydrogen" | "gemini-3.1-flash-lite",
-  thinkingLevel: ThinkingLevel,
   abortSignal: AbortSignal
 ) {
   return ai.models.generateContentStream({
-    model,
+    model: MODEL_ID,
     contents,
     config: {
       systemInstruction: SYSTEM_INSTRUCTION,
-      thinkingConfig: { thinkingLevel },
+      thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
       abortSignal,
     },
   });
@@ -246,70 +272,33 @@ async function startServer() {
     res.write(": ok\n\n");
 
     let clientClosed = false;
+    let activeController: AbortController | null = null;
     res.on("close", () => {
       if (!res.writableFinished) {
         clientClosed = true;
+        activeController?.abort();
       }
     });
 
-    const attempts: Array<{
-      model: "gemini-4-hydrogen" | "gemini-3.1-flash-lite";
-      thinkingLevel: ThinkingLevel;
-      firstChunkTimeoutMs: number;
-      delayBeforeMs: number;
-    }> = [
-      {
-        model: "gemini-4-hydrogen",
-        thinkingLevel: ThinkingLevel.LOW,
-        firstChunkTimeoutMs: 4000,
-        delayBeforeMs: 0,
-      },
-      {
-        model: "gemini-3.1-flash-lite",
-        thinkingLevel: ThinkingLevel.MINIMAL,
-        firstChunkTimeoutMs: 8000,
-        delayBeforeMs: 0,
-      },
-      {
-        model: "gemini-3.1-flash-lite",
-        thinkingLevel: ThinkingLevel.MINIMAL,
-        firstChunkTimeoutMs: 10000,
-        delayBeforeMs: 600,
-      },
-    ];
-
     let fullText = "";
-    let lastError: unknown = null;
-    let usedModel = "";
+    let lastErr: unknown = null;
+    const timeoutsMs = [15000, 18000];
 
-    for (let i = 0; i < attempts.length; i++) {
+    for (let attempt = 0; attempt < timeoutsMs.length; attempt++) {
       if (clientClosed) {
-        break;
-      }
-      const attempt = attempts[i];
-      if (attempt.delayBeforeMs > 0) {
-        await new Promise((resolve) =>
-          setTimeout(resolve, attempt.delayBeforeMs)
-        );
-      }
-      if (clientClosed) {
-        break;
+        return;
       }
 
+      const attemptStartMs = Date.now();
       let emittedAnyChunk = false;
       const controller = new AbortController();
+      activeController = controller;
       const firstChunkTimer = setTimeout(() => {
         controller.abort();
-      }, attempt.firstChunkTimeoutMs);
+      }, timeoutsMs[attempt]);
 
       try {
-        const stream = await openModelStream(
-          ai,
-          promptText,
-          attempt.model,
-          attempt.thinkingLevel,
-          controller.signal
-        );
+        const stream = await openModelStream(ai, promptText, controller.signal);
 
         for await (const chunk of stream) {
           if (clientClosed) {
@@ -328,25 +317,42 @@ async function startServer() {
         }
 
         clearTimeout(firstChunkTimer);
-        usedModel = attempt.model;
-        lastError = null;
+        lastErr = null;
         break;
       } catch (err) {
         clearTimeout(firstChunkTimer);
-        lastError = err;
-        const { name, message } = getErrorInfo(err);
-        console.warn(
-          `Attempt ${i + 1} (${attempt.model}) failed [${name}]:`,
-          message
+        if (clientClosed) {
+          return;
+        }
+        const elapsedMs = Date.now() - attemptStartMs;
+        const { name, message, status } = getErrorInfo(err);
+        const friendly = mapFriendlyError(err);
+        const httpStatus = status ?? friendly.status;
+        const errorMessage = name ? `[${name}] ${message}` : message;
+
+        console.log(
+          `[SimpleTaps model error] attempt=${attempt + 1}/${timeoutsMs.length} status=${httpStatus} elapsedMs=${elapsedMs} message=${errorMessage}`
+        );
+        res.write(
+          `data: ${JSON.stringify({
+            debug_error: {
+              attempt: attempt + 1,
+              status: httpStatus,
+              message: errorMessage,
+              elapsedMs,
+            },
+          })}\n\n`
         );
 
-        if (
-          emittedAnyChunk ||
-          !shouldRetryOrFallback(err) ||
-          i === attempts.length - 1
-        ) {
-          break;
+        lastErr = err;
+        const canRetry =
+          !emittedAnyChunk &&
+          attempt < timeoutsMs.length - 1 &&
+          isTransientAvailabilityError(err);
+        if (canRetry) {
+          continue;
         }
+        break;
       }
     }
 
@@ -354,10 +360,14 @@ async function startServer() {
       return;
     }
 
-    if (lastError) {
-      const friendly = mapFriendlyError(lastError);
+    if (lastErr) {
+      const friendly = mapFriendlyError(lastErr);
       res.write(`data: ${JSON.stringify({ error: friendly.message })}\n\n`);
       res.end();
+      return;
+    }
+
+    if (clientClosed) {
       return;
     }
 
@@ -371,7 +381,13 @@ async function startServer() {
       return;
     }
 
-    res.write(`data: ${JSON.stringify({ done: true, model: usedModel })}\n\n`);
+    res.write(
+      `data: ${JSON.stringify({
+        done: true,
+        model: MODEL_ID,
+        prompt_version: PROMPT_VERSION,
+      })}\n\n`
+    );
     res.end();
   });
 

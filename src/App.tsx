@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { Check, Download, Loader2, RotateCcw } from "lucide-react";
+import { Check, Download, Loader2, RotateCcw, Trash2 } from "lucide-react";
 
 interface ConversationEntry {
   id: string;
@@ -14,10 +14,12 @@ interface LogEntry {
   user_text: string;
   model_answer: string;
   model: string;
+  prompt_version: string;
   feedback: "" | "This helped" | "Didn't help";
 }
 
 const LOG_STORAGE_KEY = "simpletaps_logs";
+const LOG_DOWNLOADED_KEY = "simpletaps_logs_downloaded";
 
 interface ParsedBlock {
   type: "paragraph" | "steps";
@@ -105,10 +107,30 @@ function writeLogs(logs: LogEntry[]): void {
   }
 }
 
+function markLogsDownloaded(downloaded: boolean): void {
+  try {
+    window.localStorage.setItem(
+      LOG_DOWNLOADED_KEY,
+      downloaded ? "true" : "false"
+    );
+  } catch {
+    // Ignore storage failures
+  }
+}
+
+function areLogsDownloaded(): boolean {
+  try {
+    return window.localStorage.getItem(LOG_DOWNLOADED_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
+
 function appendLogEntry(entry: LogEntry): void {
   const logs = readLogs();
   logs.push(entry);
   writeLogs(logs);
+  markLogsDownloaded(false);
 }
 
 function updateLogFeedback(
@@ -127,6 +149,16 @@ function updateLogFeedback(
   }
   if (updated) {
     writeLogs(logs);
+    markLogsDownloaded(false);
+  }
+}
+
+function clearAllLogs(): void {
+  try {
+    window.localStorage.removeItem(LOG_STORAGE_KEY);
+    window.localStorage.removeItem(LOG_DOWNLOADED_KEY);
+  } catch {
+    // Ignore storage failures
   }
 }
 
@@ -147,6 +179,7 @@ function downloadLogsCsv(): void {
     "user_text",
     "model_answer",
     "model",
+    "prompt_version",
     "feedback",
   ];
   const rows = logs.map((entry) =>
@@ -157,6 +190,7 @@ function downloadLogsCsv(): void {
       entry.user_text,
       entry.model_answer,
       entry.model,
+      entry.prompt_version ?? "",
       entry.feedback,
     ]
       .map(escapeCsvCell)
@@ -172,6 +206,7 @@ function downloadLogsCsv(): void {
   link.click();
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
+  markLogsDownloaded(true);
 }
 
 export default function App() {
@@ -186,6 +221,10 @@ export default function App() {
     "none" | "helped" | "didnt_help"
   >("none");
   const [whatUserSaw, setWhatUserSaw] = useState("");
+  const [clearLogState, setClearLogState] = useState<
+    "idle" | "confirm" | "empty" | "cleared"
+  >("idle");
+  const [hasUndownloadedLogs, setHasUndownloadedLogs] = useState(false);
 
   const latestSectionRef = useRef<HTMLDivElement | null>(null);
   const followUpInputRef = useRef<HTMLTextAreaElement | null>(null);
@@ -219,6 +258,9 @@ export default function App() {
       });
     });
 
+    const requestStartMs = performance.now();
+    let loggedServerError = false;
+
     try {
       const response = await fetch("/api/help", {
         method: "POST",
@@ -247,6 +289,12 @@ export default function App() {
         } catch {
           // Ignore JSON parse fallback
         }
+        console.log("[SimpleTaps model error]", {
+          status: response.status,
+          message: errorMessage,
+          elapsedMs: Math.round(performance.now() - requestStartMs),
+        });
+        loggedServerError = true;
         throw new Error(errorMessage);
       }
 
@@ -261,6 +309,7 @@ export default function App() {
       let sseBuffer = "";
       let accumulated = "";
       let answeredModel = "";
+      let answeredPromptVersion = "";
       let streamError: string | null = null;
 
       while (true) {
@@ -287,8 +336,20 @@ export default function App() {
             chunk?: string;
             done?: boolean;
             model?: string;
+            prompt_version?: string;
+            debug_error?: {
+              attempt?: number;
+              status: number | null;
+              message: string;
+              elapsedMs: number;
+            };
             error?: string;
           };
+
+          if (payload.debug_error) {
+            console.log("[SimpleTaps model error]", payload.debug_error);
+            loggedServerError = true;
+          }
 
           if (payload.error) {
             streamError = payload.error;
@@ -302,6 +363,10 @@ export default function App() {
 
           if (payload.model) {
             answeredModel = payload.model;
+          }
+
+          if (payload.prompt_version) {
+            answeredPromptVersion = payload.prompt_version;
           }
         }
 
@@ -335,8 +400,10 @@ export default function App() {
         user_text: userMessage,
         model_answer: finalText,
         model: answeredModel || "unknown",
+        prompt_version: answeredPromptVersion,
         feedback: "",
       });
+      setClearLogState("idle");
       setStreamingText("");
       setWhatUserSaw("");
     } catch (err) {
@@ -344,6 +411,13 @@ export default function App() {
         err instanceof Error
           ? err.message
           : "Something went wrong. Please try again.";
+      if (!loggedServerError) {
+        console.log("[SimpleTaps model error]", {
+          status: null,
+          message,
+          elapsedMs: Math.round(performance.now() - requestStartMs),
+        });
+      }
       setError(message);
       setStreamingText("");
       if (priorEntries.length === 0) {
@@ -420,6 +494,28 @@ export default function App() {
     requestAnimationFrame(() => {
       mainInputRef.current?.focus();
     });
+  }
+
+  function handleDownloadLogClick() {
+    downloadLogsCsv();
+    setHasUndownloadedLogs(false);
+    setClearLogState("idle");
+  }
+
+  function handleClearLogRequest() {
+    const logs = readLogs();
+    if (logs.length === 0) {
+      setClearLogState("empty");
+      return;
+    }
+    setHasUndownloadedLogs(!areLogsDownloaded());
+    setClearLogState("confirm");
+  }
+
+  function handleConfirmClearLog() {
+    clearAllLogs();
+    setHasUndownloadedLogs(false);
+    setClearLogState("cleared");
   }
 
   const hasConversation = entries.length > 0;
@@ -660,6 +756,9 @@ export default function App() {
                   ref={latestSectionRef}
                   className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-8"
                 >
+                  <p className="mb-4 text-[21px] font-semibold leading-[1.5] text-slate-950">
+                    Did this fix your problem?
+                  </p>
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
                     <button
                       type="button"
@@ -762,14 +861,67 @@ export default function App() {
         </main>
 
         <footer className="mt-12 border-t border-slate-200 pt-6">
-          <button
-            type="button"
-            onClick={downloadLogsCsv}
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-[17px] font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-400/30 whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            <span>Download log</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={handleDownloadLogClick}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-[17px] font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-400/30 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span>Download log</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleClearLogRequest}
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-[17px] font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-400/30 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Trash2 className="h-4 w-4" aria-hidden="true" />
+              <span>Clear log</span>
+            </button>
+          </div>
+
+          {clearLogState === "confirm" && (
+            <div
+              role="region"
+              aria-label="Confirm clearing log"
+              className="mt-4 rounded-xl border border-slate-300 bg-white p-4 text-[18px] leading-relaxed text-slate-900 sm:p-5"
+            >
+              <p>
+                {hasUndownloadedLogs
+                  ? "You have log entries that you haven't downloaded yet. Clear all saved log entries anyway?"
+                  : "Clear all saved log entries from this browser? This cannot be undone."}
+              </p>
+              <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={handleConfirmClearLog}
+                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-red-700 px-5 py-2.5 text-[17px] font-semibold text-white transition-colors duration-150 hover:bg-red-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-700/30 whitespace-nowrap shrink-0 cursor-pointer sm:w-auto"
+                >
+                  Yes, clear log
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setClearLogState("idle")}
+                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-[17px] font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-400/25 whitespace-nowrap shrink-0 cursor-pointer sm:w-auto"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          )}
+
+          {clearLogState === "empty" && (
+            <p className="mt-3 text-[17px] text-slate-600">
+              There are no saved log entries to clear.
+            </p>
+          )}
+
+          {clearLogState === "cleared" && (
+            <p className="mt-3 text-[17px] text-slate-700">
+              Saved log entries have been cleared.
+            </p>
+          )}
         </footer>
       </div>
     </div>
