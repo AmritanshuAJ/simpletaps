@@ -6,7 +6,7 @@ Simple solutions to your everyday phone problems.
 The user types a tech problem in their own words (possibly frustrated, vague, jargon-free). The app returns one simple fix as a short numbered list of plain-language steps. Users are non-technical people, for example parents and grandparents who currently call a family member for help.
 
 ## Scope and output rules: see the prompt file
-The scope (Android only, seven categories, out-of-scope handling) and the output rules (one fix at a time, step format, plain words, closing line, forbidden suggestions) live **only** in `prompts/`. Current version: **v2** (`prompts/v2.txt`). Earlier version: `prompts/v1.txt`.
+The scope (Android only, seven categories, out-of-scope handling) and the output rules (one fix at a time, step format, plain words, closing line, forbidden suggestions) live **only** in `prompts/`. Current version in the app: **v3** (`prompts/v3.txt`), tested 2026-12-08. A patch, `prompts/v3.1.txt`, is drafted and untested. Earlier versions: `v1.txt`, `v2.txt`.
 
 - These are the parts that change as I talk to Google AI Studio, so they are not copied here. A copy would drift out of date.
 - The text in `server.ts` must match the current prompt file exactly.
@@ -33,7 +33,8 @@ The scope (Android only, seven categories, out-of-scope handling) and the output
 - Step 3 adds Google Sheets logging.
 
 ## Out of scope for v1
-Accounts, voice input, iOS, multiple phone brands. Installing apps: undecided (v2 gave Play Store steps for a missing app, see test run v2, Finding 5).
+Accounts, voice input, iOS, multiple phone brands.
+Installing, downloading or updating apps (decided 2026-12-08): the app never guides this. If an app can't be found, it says the app looks like it is not installed, that installing is outside what the tool does, and suggests asking a family member. Implemented in prompt v3. v3 over-applied it (said "not installed" without searching first), so v3.1 narrows it.
 
 ## Working rules for the AI builder
 These rules are given to the AI builder at the start of each session by pasting them into the AI Studio chat.
