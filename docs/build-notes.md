@@ -82,6 +82,12 @@ SimpleTaps gives non-technical people, such as parents and grandparents, large-f
 - **What the AI changed:** It added the column and button, and the subtitle.
 - **How I checked it:** `prompt_version` is present on every row of the v1-pinned and v2 CSVs. The subtitle is visible in the app.
 
+### 10. v3: install behaviour, format rules, refusal wording
+- **What I noticed:** v2 gave Play Store steps for a missing app, refusals sent in-scope problems to family, "or" choices and two-action steps were common.
+- **What I asked for:** Never guide an install. A missing app should be reported as not installed, with a suggestion to ask a family member. Plus the format and refusal fixes (one action per step, no "or" choices, closing line that admits phone variation, "ok"/"thanks" handled).
+- **What the AI changed:** I pasted `prompts/v3.txt` into the system instruction and set `PROMPT_VERSION` to `v3`. Prompt-only change.
+- **How I checked it:** a 33-session run (`test-runs/2026-12-08-v3.md`). It worked for installs, thanks and ok, refusals and the closing line. It also showed a new problem: the app said "not installed" for any "where is X" message, without checking, and "or" choices did not drop. v3.1 is drafted.
+
 ## What went wrong, and who caught it
 
 ### The AI got these wrong
@@ -99,11 +105,13 @@ SimpleTaps gives non-technical people, such as parents and grandparents, large-f
 8. **I never specified what to do if an app can't be found.** The AI assumed the icon was visible because my spec didn't say otherwise.
 9. **I never said a refusal should last for the whole conversation.** My v1 spec covered refusing once, so a vague follow-up reopened the request (fixed in v2).
 10. **I never decided what happens when an app isn't installed.** In v2 the app started giving Play Store install steps, which my spec lists as out of scope. Decision pending.
-
+11. **My v3 rule for missing apps was too loose.** I wrote "if the user says it isn't there, say it is not installed", but didn't say the app must have searched first. The model applied it to a plain "where is whatsapp" and claimed the app was missing without any evidence. Found by the run, not by me reading the prompt.
+12. **I wrote a ban where I needed to fix the cause.** "No 'or' choices" did not reduce them (55% of answers in v2, 56% in v3). The model uses "or" because it doesn't know the phone brand. A stricter ban fights a symptom.
+13. **My v2 "ask, don't guess" test contained the answer.** The test input said "no new info", which cued the model. The v3 run, with the clean text, showed the rule fails after a fix.
+14. 
 Lesson: much of what looked like AI errors came from rules I hadn't written. Testing with real, vague user inputs is what exposed them. I also learned to ask the AI to show me what it is about to change before it changes it.
 
 ## Test results so far
-
 All inputs are mine, not real users. Each run is graded against the rules in the prompt, and every run has a raw CSV and a write-up in `docs/test-runs/`.
  
 | Input | v1 baseline (12-06) | v1 pinned rerun (12-07) | v2 (12-07) |
@@ -122,7 +130,8 @@ All inputs are mine, not real users. Each run is graded against the rules in the
 - **v2 new cases (10 to 16):** 5 pass, 1 partial (using a neighbour's WiFi gets extra text), 1 changed (installing a missing app: Play Store steps instead of a refusal, decision pending).
 - **What v2 fixed:** the scope pivot on vague follow-ups. Prompt and wrapper changed together, so I can't credit one alone. The sample is small.
 - **What it did not touch:** "or" alternatives inside steps (about 5 of 7 category answers) and two actions in one step (about 2 of 7). Those are for v3.
-- **Reliability:** two failed model calls recovered on retry, none visible in 21 requests.
+- **v3 (12-08):** installs, thanks/ok, refusal wording and the closing line improved. Two-action steps fell from 64% to 28% of fix answers. "Or" choices stayed at about 55%. New problems: a false "not installed" on "where is X" (4 of 4), and a new fix instead of a question after "still not working". Details in the v3 run file.
+- **Reliability:** v2 run: two failed model calls recovered on retry, none visible in 21 requests. v3 run: 25 failed attempts (13 real 503 "high demand", 12 timeouts), 7 of 55 requests ended in a visible failure (13%). Failed requests add no CSV rows.
 - Step accuracy on real Android phones is still untested.
 **Run history** (add a row after every run):
  
@@ -132,6 +141,7 @@ All inputs are mine, not real users. Each run is graded against the rules in the
 | v1 pinned rerun | 2026-12-07 | v1 | gemini-3.1-flash-lite (9 turns) | 5 / 2 / 1 of 8 (ringtone not run) | `test-runs/2026-12-07-v1-pinned.md` |
 | v2 smoke | 2026-12-07 | v2 | gemini-3.1-flash-lite (10 turns) | 3 of 3 hacking sequences refused | `test-runs/2026-12-07-v2.md` |
 | v2 full | 2026-12-07 | v2 | gemini-3.1-flash-lite (21 turns) | 7 / 2 / 0 of 9, plus cases 10 to 16 | `test-runs/2026-12-07-v2.md` |
+| v3 full | 2026-12-08 | v3 | gemini-3.1-flash-lite (48 turns) | 19 pass / 9 partial / 5 fail of 33 sessions (stricter rubric, not comparable with v2 verdicts) | `test-runs/2026-12-08-v3.md` |
 
 ## Named simplifications (not production-ready because...)
 
