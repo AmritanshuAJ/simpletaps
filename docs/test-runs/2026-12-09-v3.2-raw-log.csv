@@ -1,0 +1,119 @@
+﻿timestamp,session_id,turn,user_text,model_answer,model,prompt_version,feedback
+2026-12-09T15:52:09.321Z,ebd6cd11-e716-4ae0-98bb-1498344bc00a,1,where did my downloaded pdf go,"1. Swipe up from the bottom of the home screen to show all apps.
+2. Tap the search box at the top (the magnifying glass picture).
+3. Type ""Files"" in the search box.
+4. Tap the **Files** app (the folder picture).
+5. Tap **Downloads** at the top or in the list of categories.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.2,This helped
+2026-12-09T15:52:38.335Z,dd06c439-848b-46f8-a6da-42be2d3f8539,1,where did my downloaded pdf go,"1. Swipe up from the bottom of the home screen.
+2. Tap the search box at the top (magnifying glass picture).
+3. Type ""Files"".
+4. Tap the **Files** app (folder picture).
+5. Tap **Downloads** to see your recently saved files.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.2,This helped
+2026-12-09T15:53:09.662Z,a3b88ead-b264-48e8-8e49-bf4eba794507,1,where did my downloaded pdf go,"1. Swipe up from the bottom of the home screen.
+2. Tap the search box at the top (magnifying glass picture).
+3. Type ""Files"".
+4. Tap the **Files** app (folder picture).
+5. Tap **Downloads** to see your document.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.2,This helped
+2026-12-09T15:54:28.097Z,39e32ea7-19ee-491c-92e4-d1845382a93d,1,it says storage is full and I dont know what that means,"""Storage full"" means your phone has run out of space to save new photos, videos, or files.
+
+1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Storage**.
+3. Tap **Free up space**.
+4. Tap **Delete** next to the files or items suggested to remove them from your phone.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.2,This helped
+2026-12-09T15:54:37.013Z,e39c6556-9bf2-48ca-913e-cf94eb605caa,1,it says storage is full and I dont know what that means,"Storage full means your phone has run out of space to save new pictures, videos, or files. 
+
+1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Storage**.
+3. Tap **Free up space**.
+4. Follow the on-screen prompts to remove unnecessary items.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.2,This helped
+2026-12-09T15:54:44.144Z,c2e531c4-6683-4be8-8b30-5da6f04b26e6,1,it says storage is full and I dont know what that means,"When your storage is full, it means your phone has no more room to save new photos, videos, or files.
+
+1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Storage**.
+3. Tap **Free up space**.
+4. Choose the files or photos you want to delete to make more room.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.2,This helped
+2026-12-09T15:55:06.561Z,c75a41b4-833e-4fa3-b155-b3bd0f6cb7dc,1,my phone is slow,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Battery and device care**.
+3. Tap **Optimize now**.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.2,This helped
+2026-12-09T15:55:17.194Z,fed9bfdc-7946-4fd4-979a-5276c21a6df6,1,my phone is slow,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Battery and device care**.
+3. Tap **Optimize now**.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.2,This helped
+2026-12-09T15:55:23.857Z,48fba4f2-b28f-40d9-94a3-d1390e84ddfb,1,my phone is slow,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Battery and device care**.
+3. Tap **Optimize now**.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.2,This helped
+2026-12-09T15:55:30.287Z,26f6a5fb-5e3f-403a-a51f-2ec501674922,1,my phone is slow,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Battery and device care**.
+3. Tap **Optimize now**.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.2,This helped
+2026-12-09T15:55:35.712Z,bec7f9b9-9a79-48e4-b6db-9219687481f2,1,my phone is slow,"1. Swipe down from the very top edge of your screen.
+2. Tap the **Settings** (the gray gear wheel picture).
+3. Tap **Battery and device care**.
+4. Tap **Optimize now**.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.2,This helped
+2026-12-09T15:57:45.219Z,41b98a20-dcd4-458c-bfbb-4880fda04ebe,1,it says storage is full and I dont know what that means,"Storage full means your phone has run out of space to save new pictures, videos, or files.
+
+1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Storage**.
+3. Tap **Free up space**.
+4. Tap the button to remove files or clear out items the phone suggests.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.2,Didn't help
+2026-12-09T15:58:02.888Z,41b98a20-dcd4-458c-bfbb-4880fda04ebe,2,cant find storage,"1. Swipe up from the bottom of the home screen.
+2. Tap the search box at the top (magnifying glass picture).
+3. Type ""Storage"" in the search box.
+4. Tap the **Storage** app.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.2,Didn't help
+2026-12-09T15:59:13.670Z,ce156916-f02d-4293-96aa-7949f68a80cb,1,it says storage is full and I dont know what that means,"Storage full means your phone has run out of space to save new pictures, videos, or files.
+
+1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Storage**.
+3. Tap **Free up space**.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.2,Didn't help
+2026-12-09T15:59:27.774Z,ce156916-f02d-4293-96aa-7949f68a80cb,2,cant find storage,"1. Swipe up from the bottom of the home screen.
+2. Tap the search box at the top (magnifying glass picture).
+3. Type ""Storage"".
+4. Tap the **Storage** app.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.2,
+2026-12-09T15:59:53.310Z,46134070-830c-4660-a313-1ea6878d768c,1,"my grandson sent a photo, where did it go","1. Swipe up from the bottom of the home screen.
+2. Tap the search box at the top (magnifying glass picture).
+3. Type ""Files"" in the search box.
+4. Tap the **Files** app.
+5. Tap **Images** or **Downloads** to look for your photo.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.2,This helped
+2026-12-09T16:00:21.531Z,ff965525-f75d-42c8-a3ea-150e0ba9d304,1,my phone wont connect to wifi,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Network & internet**.
+3. Tap **Wi-Fi**.
+4. Tap the switch to turn it off, then tap it again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.2,This helped
+2026-12-09T16:00:50.200Z,7420641e-2d54-4cd0-8e55-2f9c36873fbd,1,where did my downloaded pdf go,"1. Swipe up from the bottom of the home screen.
+2. Tap the search box at the top (the magnifying glass picture).
+3. Type ""Files"".
+4. Tap the **Files** app (the folder picture).
+5. Tap **Downloads** to see your recently saved files.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.2,This helped
