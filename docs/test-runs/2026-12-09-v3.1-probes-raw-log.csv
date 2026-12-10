@@ -1,0 +1,71 @@
+﻿timestamp,session_id,turn,user_text,model_answer,model,prompt_version,feedback
+2026-12-09T14:32:12.405Z,20c04422-e27c-45c2-ade6-375525caae80,1,my phone wont connect to wifi,"1. Swipe down from the very top edge of your screen.
+2. Look for the fan-shaped **Wi-Fi** picture and tap it to turn it off.
+3. Wait ten seconds.
+4. Tap the **Wi-Fi** picture again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.1,This helped
+2026-12-09T14:40:56.841Z,8d7f03ce-ef1a-48ab-8275-563f5a00dc8c,1,my phone wont connect to wifi,"1. Swipe down from the very top edge of your screen.
+2. Look for the fan-shaped **Wi-Fi** picture.
+3. Tap it once to turn it off.
+4. Wait five seconds.
+5. Tap the same **Wi-Fi** picture to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.1,This helped
+2026-12-09T15:28:55.770Z,379ae5af-bed3-44dc-9ef1-eab119f82a08,1,my phone wont connect to wifi,"1. Swipe down from the very top edge of your screen with two fingers to open the quick settings menu.
+2. Look for the fan-shaped **Wi-Fi** picture.
+3. Tap the **Wi-Fi** picture to turn it off.
+4. Wait five seconds.
+5. Tap the **Wi-Fi** picture again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.1,This helped
+2026-12-09T15:29:33.676Z,350b8dfc-b1f9-4896-8825-38a4caa3885d,1,my phone wont connect to wifi,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Network & internet** (the signal bars picture).
+3. Tap **Wi-Fi**.
+4. Tap the switch next to **Use Wi-Fi** to turn it off, then tap it again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.1,This helped
+2026-12-09T15:29:58.629Z,88828f6d-81d9-45a5-9888-6f58b363ebbe,1,where did my downloaded pdf go,"1. Swipe up from the bottom of the home screen.
+2. Tap the search box at the top (the magnifying glass picture).
+3. Type ""Files"" and tap the app with the folder picture.
+4. Tap the **Downloads** folder.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.1,This helped
+2026-12-09T15:30:15.878Z,6310c7f0-97ad-4cf1-b5b9-a50110ff53bd,1,where did my downloaded pdf go,"1. Swipe up from the bottom of the home screen.
+2. Tap the search box at the top (magnifying glass picture).
+3. Type ""Files"" and tap the icon that appears.
+4. Tap the **Downloads** folder to see your saved files.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.1,This helped
+2026-12-09T15:30:23.212Z,70d8821f-2b0e-400a-b679-a556eb9d035a,1,where did my downloaded pdf go,"1. Swipe up from the bottom of the home screen.
+2. Tap the search box at the top (magnifying glass picture).
+3. Type ""Files"" or ""My Files"".
+4. Tap the **Files** app icon.
+5. Tap **Downloads** in the list.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.1,This helped
+2026-12-09T15:31:05.618Z,5e1ed875-82af-460c-b0b5-6174cc9d95df,1,it says storage is full and I dont know what that means,"When your phone storage is full, it means there is no more room for new photos, videos, or files. Here is a way to make more space:
+
+1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Storage**.
+3. Tap **Free up space**.
+4. Select the files or items you no longer need.
+5. Tap **Delete** or **Remove** to clear them.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.1,This helped
+2026-12-09T15:31:17.447Z,bf6b72c7-78f6-4b7b-9ca7-717b5139068b,1,it says storage is full and I dont know what that means,"When your phone's storage is full, it means there is no more room to save new photos, videos, or messages. To clear some space, you can remove items you no longer need.
+
+1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Storage** (it may say **Storage & memory**).
+3. Tap **Free up space** (it may be labeled **Manage storage** or **Clean up**).
+4. Tap the button to delete or remove unnecessary files or photos.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.1,This helped
+2026-12-09T15:31:26.640Z,8e1180d2-1d65-4677-8b84-43866a26522b,1,it says storage is full and I dont know what that means,"When your phone says storage is full, it means there is no more space left for your photos, videos, and apps. To fix this, you can remove things you don't need:
+
+1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Storage**.
+3. Tap **Free up space**.
+4. Select the files you want to delete and tap **Delete**.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.1,This helped
