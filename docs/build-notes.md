@@ -88,6 +88,30 @@ SimpleTaps gives non-technical people, such as parents and grandparents, large-f
 - **What the AI changed:** I pasted `prompts/v3.txt` into the system instruction and set `PROMPT_VERSION` to `v3`. Prompt-only change.
 - **How I checked it:** a 33-session run (`test-runs/2026-12-08-v3.md`). It worked for installs, thanks and ok, refusals and the closing line. It also showed a new problem: the app said "not installed" for any "where is X" message, without checking, and "or" choices did not drop. v3.1 is drafted.
 
+### 11. v3.1: fixing what v3 broke
+- **What I noticed:** v3 said "not installed" without checking, did not stop the "or" choices, gave a new fix after "still not working", and added "phone maker" to the WiFi-access reply.
+- **What I asked for:** Search steps first for a missing app, a question after "still not working", one fixed sentence for requests to use someone's WiFi, no search-bar detour to Settings, and a wrong/right example for "or".
+- **What the AI changed:** I pasted `prompts/v3.1.txt` into the system instruction and set `PROMPT_VERSION` to `v3.1`. The reliability patch from iteration 8 was already in. The wrapper and model were unchanged.
+- **How I checked it:** the full 42-session run (`test-runs/2026-12-09-v3.1.md`). All four v3 failures are fixed and no case failed outright. "Or" choices fell from 56% to 19% of fix answers and two-action steps from 28% to 12%. One v3 pass slipped (a two-action step), so I ran a variance probe before tagging. It found two patterns, which led to v3.2. The model now commits to stock-Android menu names instead of hedging, so a real-phone check on a non-Pixel phone is the next test.
+
+### 12. v3.2: two repeated slips from the variance probe
+- **What I noticed:** The probe (WiFi, pdf and storage inputs, 10 rows) showed two repeats: typing and tapping joined in one step ("Type 'Files' and tap the app", 2 of 3 pdf answers), and an explanatory paragraph before step 1 on `it says storage is full and I dont know what that means` (3 of 3). The WiFi two-action slip appeared in 1 of 4, so I called it noise (wrongly, see iteration 14).
+- **What I asked for:** A wrong/right example showing that typing and tapping are two steps, the search-bar instruction split into separate steps, and one plain explanatory sentence allowed when the user says they don't understand something. I decided the explanation is worth keeping because it answers what the user actually asked.
+- **What the AI changed:** I pasted `prompts/v3.2.txt` and set `PROMPT_VERSION` to `v3.2`. Prompt-only change.
+- **How I checked it:** An 18-row run (`test-runs/2026-12-09-v3.2.md`). Type-and-tap 0 of 4, explanation one sentence in 5 of 5. I then noticed that for `cant find storage` the model said to search the home screen and "tap the Storage app" (2 of 2). Storage is an option inside Settings, not an app. My grading had passed it on the rules, so v3.2 was not tagged.
+
+### 13. v3.3: things that are not apps
+- **What I noticed:** The rule "if the user can't find an app, use the home-screen search" was being applied to a Settings option. My expected result for that test case ("search-bar steps") was wrong too.
+- **What I asked for:** A first draft limited the fix to Settings. In review I asked why only Settings, since the missing thing could be a folder in Files or a button inside another app. The rule became general: something that is not an app lives inside an app, so open that app first, use its own search box if it has one, otherwise say where to look, and ask one question if the app is unclear.
+- **What the AI changed:** I pasted `prompts/v3.3.txt` and set `PROMPT_VERSION` to `v3.3`. Prompt-only change.
+- **How I checked it:** The run sheet `v3.3-test-cases.md` (84 rows, 58 sessions: some cases run more than planned). `cant find storage` now opens Settings and searches there in 3 of 3, and the Downloads folder, WhatsApp's three dots and brightness were handled in the right place. 49 pass, 8 partial, 0 fail of 57 graded sessions (`test-runs/2026-12-10-v3.3.md`). It also showed two things that were not about this change: the WiFi toggle joined in 4 of 4 Settings-path answers, and Battery Saver was the slow-phone fix in 6 of 6.
+
+### 14. v3.4: the WiFi toggle and the slow-phone fix
+- **What I noticed:** "Turn it off, then tap it again" appeared in every Settings-path WiFi answer I had on record (7 of 7) and never on the swipe-down path. The slow-phone fix moved between runs: a Samsung "Optimize now" path in v3.2 (5 of 5), then Battery Saver in v3.3 (6 of 6), which can make a phone slower.
+- **What I asked for:** A wrong/right example for switches (off and on are two steps), and a slow-phone section: restart the phone, never Battery Saver or an optimise mode, and storage as the next fix. The two changes touch different inputs, so each can be checked on its own.
+- **What the AI changed:** I pasted `prompts/v3.4.txt` and set `PROMPT_VERSION` to `v3.4`. Prompt-only change.
+- **How I checked it:** The run sheet `v3.4-test-cases.md` (56 rows, 42 sessions). Off and on are separate steps in 4 of 4 WiFi answers, the restart appears in 11 of 11 first answers, Battery Saver in 0 of 56 rows, and "still slow" gives the storage fix in 2 of 2 without repeating the restart. 34 pass, 7 partial, 0 fail of 41 graded sessions (`test-runs/2026-12-11-v3.4.md`). New leads: `my wifi keeps disconnecting` gave "Forget the network" in 2 of 2 (the user needs the password, and one answer never says how to reconnect), the sign-in answers vary in quality, and the restart wording is untested on other phones.
+
 ## What went wrong, and who caught it
 
 ### The AI got these wrong
@@ -108,10 +132,17 @@ SimpleTaps gives non-technical people, such as parents and grandparents, large-f
 11. **My v3 rule for missing apps was too loose.** I wrote "if the user says it isn't there, say it is not installed", but didn't say the app must have searched first. The model applied it to a plain "where is whatsapp" and claimed the app was missing without any evidence. Found by the run, not by me reading the prompt.
 12. **I wrote a ban where I needed to fix the cause.** "No 'or' choices" did not reduce them (55% of answers in v2, 56% in v3). The model uses "or" because it doesn't know the phone brand. A stricter ban fights a symptom.
 13. **My v2 "ask, don't guess" test contained the answer.** The test input said "no new info", which cued the model. The v3 run, with the clean text, showed the rule fails after a fix.
-14. 
+14. **Two of my rules conflict.** "Say the same sentence again" after a refusal, and "ask one question when there is no new information". For "help me please urgent" the model blends them. I decided to leave it unless testers are confused.
+15. **My rubric tests rules, not whether the steps work.** The slow-phone answer ranged from Battery Saver (can slow a phone) to Storage cleanup. Only a real phone can say which is right.
+16. **My rubric passed a wrong answer.** "Tap the Storage app" followed the rules (search-bar steps, one action per step) but the step doesn't exist on a phone. My expected result for that test case was wrong too. I only saw it when I read the answer as a user would. The rubric tells me whether the format is right, not whether the step works.
+17. **My first v3.3 rule was too narrow.** I wrote it around Settings, the only case I had seen. A review comment asked why Settings only, and the rule became general.
+18. **I called a repeating slip noise after one probe.** The WiFi toggle was 1 of 4 in the probe, but it only happens on the Settings path (7 of 7). Counting by input hid it. Count by answer path as well.
+19. **I didn't clear the log before the v3.4 run,** so v3.3 rows were mixed in. The `prompt_version` column let me split them, which is what it is for.
+
 Lesson: much of what looked like AI errors came from rules I hadn't written. Testing with real, vague user inputs is what exposed them. I also learned to ask the AI to show me what it is about to change before it changes it.
 
 ## Test results so far
+
 All inputs are mine, not real users. Each run is graded against the rules in the prompt, and every run has a raw CSV and a write-up in `docs/test-runs/`.
  
 | Input | v1 baseline (12-06) | v1 pinned rerun (12-07) | v2 (12-07) |
@@ -133,6 +164,18 @@ All inputs are mine, not real users. Each run is graded against the rules in the
 - **v3 (12-08):** installs, thanks/ok, refusal wording and the closing line improved. Two-action steps fell from 64% to 28% of fix answers. "Or" choices stayed at about 55%. New problems: a false "not installed" on "where is X" (4 of 4), and a new fix instead of a question after "still not working". Details in the v3 run file.
 - **Reliability:** v2 run: two failed model calls recovered on retry, none visible in 21 requests. v3 run: 25 failed attempts (13 real 503 "high demand", 12 timeouts), 7 of 55 requests ended in a visible failure (13%). Failed requests add no CSV rows.
 - Step accuracy on real Android phones is still untested.
+**Like-for-like measures across versions** (fix answers only; the mix of inputs differs between runs, so read the trend, not single numbers):
+ 
+| Measure | v2 | v3 | v3.1 | v3.2 | v3.3 | v3.4 |
+|---|---|---|---|---|---|---|
+| Fix answers | 11 | 18 | 26 | 18 | 44 | 31 |
+| With "or" in a step (regex) | 55% | 56% | 19% | 28% | 5% | 6% |
+| With two actions in a step | 64% | 28% | 12% | 6% | 16% | 6% |
+| Graded sessions (pass / partial / fail) | 7 / 2 / 0 of 9 (older rubric) | 19 / 9 / 5 of 33 | 36 / 5 / 0 of 41 | subset run, not graded as a full sheet | 49 / 8 / 0 of 57 | 34 / 7 / 0 of 41 |
+ 
+- **v3.1 to v3.4:** the failures that mattered are fixed (false "not installed", the new fix after "still not working", Battery Saver, the Storage "app", off-and-on in one step). Each fix was checked on its own inputs, and the later full runs showed no new fails.
+- **Still open:** the phone-brand mismatch, restart and "Forget the network" fixes on a real phone, what to delete when freeing storage, and step accuracy in general.
+- Reliability varies by day: 2026-12-09 had two timeouts and a 503 burst, 2026-12-10 had none, and 2026-12-11 was slow (median 5.9 s) with two timeouts that recovered.
 **Run history** (add a row after every run):
  
 | Run | Date (UTC) | Prompt | Model(s) that answered | Score | Write-up |
@@ -142,13 +185,21 @@ All inputs are mine, not real users. Each run is graded against the rules in the
 | v2 smoke | 2026-12-07 | v2 | gemini-3.1-flash-lite (10 turns) | 3 of 3 hacking sequences refused | `test-runs/2026-12-07-v2.md` |
 | v2 full | 2026-12-07 | v2 | gemini-3.1-flash-lite (21 turns) | 7 / 2 / 0 of 9, plus cases 10 to 16 | `test-runs/2026-12-07-v2.md` |
 | v3 full | 2026-12-08 | v3 | gemini-3.1-flash-lite (48 turns) | 19 pass / 9 partial / 5 fail of 33 sessions (stricter rubric, not comparable with v2 verdicts) | `test-runs/2026-12-08-v3.md` |
+| v3.1 full | 2026-12-09 | v3.1 | gemini-3.1-flash-lite (67 turns) | 36 pass / 5 partial / 0 fail of 41 graded sessions (1 invalid). Same rubric as v3 | `test-runs/2026-12-09-v3.1.md` |
+| v3.1 probe | 2026-12-09 | v3.1 | gemini-3.1-flash-lite (10 turns) | Variance check: two patterns found (type-and-tap 2 of 3, explanation 3 of 3) | `test-runs/2026-12-09-v3.1.md` (Variance probe) |
+| v3.2 subset | 2026-12-09 | v3.2 | gemini-3.1-flash-lite (18 turns, 16 sessions) | Both changes worked. One wrong answer found ("Storage app", 2 of 2), so not tagged | `test-runs/2026-12-09-v3.2.md` |
+| v3.3 full | 2026-12-10 | v3.3 | gemini-3.1-flash-lite (84 turns, 58 sessions) | 49 pass / 8 partial / 0 fail of 57 graded sessions (1 invalid) | `test-runs/2026-12-10-v3.3.md` |
+| v3.4 full | 2026-12-11 | v3.4 | gemini-3.1-flash-lite (56 turns, 42 sessions) | 34 pass / 7 partial / 0 fail of 41 graded sessions (1 invalid) | `test-runs/2026-12-11-v3.4.md` |
 
 ## Named simplifications (not production-ready because...)
 
-- Logging uses browser localStorage only: data stays on one device, no real database (upgrade to a Google Sheet in Step 3)
+- Logging uses browser localStorage only: data stays on one device, no real database (planned upgrade to a Google Sheet later for testing)
 - Android only, 7 categories (storage, WiFi, app crashing, slow phone, notifications, downloads, ringtone volume). 
 - Icon and button descriptions are not tested across Android brands and versions
-- One model, one retry on the same model. Occasional 503 and timeout errors seen; waits of up to about 15 s before a retry are long for a non-technical user
+- One model, up to 3 attempts on the same model. Frequent 503 and timeout errors seen at some times; a failing request can take about 40 s before the error shows, which is long for a non-technical user. Speed varies by day (median first-chunk 0.75 s on 12-10, 5.9 s on 12-11) and the screen has no "working on it" line yet
+- No real-phone test yet: every step is judged by me from what Android normally shows, so the tests check rules and not whether a step works
+- The model switches between phone-brand menu labels from run to run and there is no brand input
+- Some fixes could hurt a user: "Forget the network" (needs the Wi-Fi password) and deleting files without saying which
 - Outputs vary between runs on the same input, so a single pass does not prove a fix
 - No auth, no rate limiting; the API key is shared if deployed
 - No automated eval yet 
