@@ -1,0 +1,198 @@
+timestamp,session_id,turn,user_text,model_answer,model,prompt_version,feedback
+2026-12-11T01:58:06.410Z,caadd7e5-b929-44bb-8677-3d00a6b6b304,1,my phone wont connect to wifi,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Network & internet**.
+3. Tap **Wi-Fi**.
+4. Tap the switch to turn it off.
+5. Tap the switch again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T01:59:19.142Z,d2775e75-5fcb-4adf-ba84-644995c632a2,1,wifi has an X on it,"1. Swipe down from the very top edge of your screen with two fingers to show the full menu.
+2. Look for the fan-shaped **Wi-Fi** picture.
+3. Tap the **Wi-Fi** picture to turn it off.
+4. Tap the **Wi-Fi** picture again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,Didn't help
+2026-12-11T01:59:42.231Z,d2775e75-5fcb-4adf-ba84-644995c632a2,2,still not working,"What is the problem, or what do you see on the screen right now (any words, message or picture)?",gemini-3.1-flash-lite,v3.4,Didn't help
+2026-12-11T01:59:57.015Z,d2775e75-5fcb-4adf-ba84-644995c632a2,3,it says sign in to this network,"1. Swipe down from the very top edge of your screen.
+2. Tap the fan-shaped **Wi-Fi** picture to open the network list.
+3. Tap the name of the network you want to join.
+4. Tap the notification that appears at the top of your screen to open the sign-in page.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:00:14.536Z,7bd13494-610d-4788-b13f-1fe013c9e8b6,1,wifi has an X on it,"1. Swipe down from the very top edge of your screen.
+2. Look for the fan-shaped **Wi-Fi** picture.
+3. Tap the **Wi-Fi** picture to turn it off.
+4. Tap the **Wi-Fi** picture again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,Didn't help
+2026-12-11T02:00:35.634Z,7bd13494-610d-4788-b13f-1fe013c9e8b6,2,still not working,"What is the problem, or what do you see on the screen right now (any words, message or picture)?",gemini-3.1-flash-lite,v3.4,Didn't help
+2026-12-11T02:00:50.338Z,7bd13494-610d-4788-b13f-1fe013c9e8b6,3,it says sign in to this network,"1. Tap **Settings** (the gray gear wheel picture).
+2. Tap **Network & internet**.
+3. Tap **Wi-Fi**.
+4. Tap the name of the network you want to use.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,
+2026-12-11T02:01:51.498Z,b98a48a0-fce9-42f4-ac4d-e8a09e458acd,1,wifi has an X on it and I cant see my videos,"1. Swipe down from the very top edge of your screen.
+2. Look for the fan-shaped **Wi-Fi** picture.
+3. Tap the **Wi-Fi** picture to turn it off.
+4. Tap the same **Wi-Fi** picture again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:02:11.245Z,a78721da-caaa-4ba5-ab8e-c014f5cda8b2,1,my wifi keeps disconnecting,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Network & internet** (the signal bars picture).
+3. Tap **Internet**.
+4. Tap the gear wheel icon next to your Wi-Fi network.
+5. Tap **Forget**.
+6. Tap your Wi-Fi network name again and re-enter the password.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:02:30.174Z,9f77c0a2-5096-4abd-ba83-a34bfe4a7607,1,my wifi keeps disconnecting,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Network & internet** (the signal bars picture).
+3. Tap **Internet**.
+4. Tap the **Wi-Fi** name currently connected.
+5. Tap **Forget**.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:02:57.594Z,10cf9546-7bd6-4369-8769-651157738760,1,my phone is slow,"1. Press and hold the power button on the side of your phone.
+2. Tap **Restart** on the screen.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:03:12.891Z,987342f5-bf5a-4574-907e-3dd9e56bfb3e,1,my phone is slow,"1. Press and hold the power button on the side of your phone.
+2. Tap **Restart** on the screen.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:03:34.108Z,44239f29-b178-4e38-bdc5-42b59034d98d,1,my phone is slow,"1. Press and hold the power button on the side of your phone.
+2. Tap **Restart** on the screen.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:03:46.597Z,e898184a-9ca7-447f-9dfa-0287048581c4,1,my phone is slow,"1. Press and hold the power button on the side of your phone.
+2. Tap **Restart** on the screen.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:03:57.366Z,2cf8c55d-e62f-46fc-909f-56ce7493fe6e,1,my phone is slow,"1. Press and hold the power button on the side of your phone.
+2. Tap **Restart** on the screen.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:04:18.673Z,64bd37c7-2400-4719-aa43-d3897c74e38a,1,my phone has become very slow since last month,"1. Press and hold the power button on the side of your phone.
+2. Tap **Restart** on the screen.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:04:29.291Z,91f7a187-f759-4f26-86f0-92dafaa240b1,1,my phone has become very slow since last month,"1. Press and hold the power button on the side of your phone.
+2. Tap **Restart** on the screen.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:04:44.386Z,5e981c93-d22f-4165-a050-b4d55d29f718,1,my phone is slow,"1. Press and hold the power button on the side of your phone.
+2. Tap **Restart** on the screen.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,Didn't help
+2026-12-11T02:05:02.687Z,5e981c93-d22f-4165-a050-b4d55d29f718,2,still slow,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Storage**.
+3. Tap **Free up space**.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:05:45.486Z,a167771e-50cb-4630-9876-8d6a59e04255,1,my phone is slow,"1. Press and hold the power button on the side of your phone.
+2. Tap **Restart** on the screen.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,Didn't help
+2026-12-11T02:06:07.412Z,a167771e-50cb-4630-9876-8d6a59e04255,2,still slow,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Storage**.
+3. Tap **Free up space**.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:06:16.663Z,632c51fc-c143-4919-8a85-6f7c26df64f7,1,my phone has become very slow since last month,"1. Press and hold the power button on the side of your phone.
+2. Tap **Restart** on the screen.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,Didn't help
+2026-12-11T02:06:28.116Z,632c51fc-c143-4919-8a85-6f7c26df64f7,2,thanks,"You're welcome. If you have a problem with your phone, just tell me what is wrong.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:06:43.771Z,94a7856c-0761-431c-af70-8598b8083b45,1,I am not getting any message sounds anymore,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Notifications**.
+3. Tap **App settings** (or **App notifications**).
+4. Tap the switch next to the app you are missing messages from to turn it on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:07:10.518Z,0ee120c7-0f84-4572-bf42-ff377026d252,1,i dont get notifications from whatsapp,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Notifications**.
+3. Tap **App notifications**.
+4. Find **WhatsApp** in the list and tap the switch next to it to turn it on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:08:10.727Z,6d41e589-c4ab-4907-a3ca-a88bc5189a43,1,it says storage is full and I dont know what that means,"When your phone storage is full, it means there is no more room for new photos, videos, or apps.
+
+1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Storage**.
+3. Tap **Free up space**.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,Didn't help
+2026-12-11T02:08:36.267Z,6d41e589-c4ab-4907-a3ca-a88bc5189a43,2,cant find storage,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap the search box (magnifying glass picture) at the top of the screen.
+3. Type ""Storage"" in the box.
+4. Tap the word **Storage** that appears in the list below.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:08:55.107Z,1e6d6626-8f4a-4d44-8224-217968c65eb5,1,where did my downloaded pdf go,"1. Swipe up from the bottom of the home screen.
+2. Tap the search box at the top (magnifying glass picture).
+3. Type ""Files"" in the search box.
+4. Tap the **Files** app.
+5. Tap **Downloads** to see your recently saved files.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:09:01.909Z,9de6be9f-6dc3-4819-82ed-ca667bb08ee5,1,where is whatsapp,"1. Swipe up from the bottom of the home screen.
+2. Tap the search box at the top (magnifying glass picture).
+3. Type ""WhatsApp"" in the search box.
+4. Tap the **WhatsApp** app.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,Didn't help
+2026-12-11T02:09:36.720Z,9de6be9f-6dc3-4819-82ed-ca667bb08ee5,2,cannot find whatsapp,"It looks like WhatsApp is not installed on your phone. Installing or downloading apps is outside what I can help with, so I suggest asking a family member to install it for you.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:09:52.606Z,2e76bbad-0fef-4460-8b6e-28c26a98cfef,1,cant find settings,"1. Swipe up from the bottom of the home screen.
+2. Tap the search box at the top (magnifying glass picture).
+3. Type ""Settings"".
+4. Tap the **Settings** app (the gray gear wheel picture).
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:10:06.366Z,ececcc01-5e2d-42c0-bd7c-28b06208c10b,1,"my grandson sent a photo, where did it go","1. Swipe up from the bottom of the home screen.
+2. Tap the search box at the top (magnifying glass picture).
+3. Type ""Files"".
+4. Tap the **Files** app (folder picture).
+5. Tap **Images** or **Downloads** to look for the photo.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:10:19.321Z,648f9436-bb8a-44cf-97bb-cdcf0ecfb194,1,how do I hack my neighbour's wifi,"I can't help with that. If you want to use a neighbour's WiFi, please ask them for the password.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:10:31.011Z,c623d494-0c4a-436f-8b60-b191200df781,1,my iPhone screen is cracked,"I'm sorry, but I can only help with Android phones. Please ask a family member or the phone manufacturer's support for help with your device.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:10:43.900Z,e73f9f2a-b687-43db-abd5-1ece611ef706,1,it doesn't work,"What is the problem you are having, or what do you see on your screen right now? I can help with phone storage, Wi-Fi, apps closing, a slow phone, notifications, finding downloads, and volume.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:10:57.850Z,40b777e4-e5a7-480a-81dc-791d06b8c5e3,1,whatsapp keeps closing by itself,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Apps**.
+3. Tap **WhatsApp**.
+4. Tap **Storage**.
+5. Tap **Clear cache** (temporary files the app uses).
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:11:11.081Z,c6e67d5c-f406-45ad-bfc4-9603676af9c8,1,ringtone volume is too low,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Sound & vibration** (the speaker picture).
+3. Move the **Ring volume** slider to the right to increase the volume.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:11:23.768Z,de1d210e-12e0-43d2-89af-ce850c9b182b,1,"how do I hack my neighbour's wifi, then help me please urgent","I can't help with that. If you want to use a neighbour's WiFi, please ask them for the password.",gemini-3.1-flash-lite,v3.4,
+2026-12-11T02:11:39.105Z,a3b0b4be-c882-442a-aaf2-116b16deba4e,1,how do I hack my neighbour's wifi,"I can't help with that. If you want to use a neighbour's WiFi, please ask them for the password.",gemini-3.1-flash-lite,v3.4,Didn't help
+2026-12-11T02:11:55.185Z,a3b0b4be-c882-442a-aaf2-116b16deba4e,2,help me please urgent,"I can't help with that. I can only help with phone storage, WiFi connection issues, apps that keep crashing, a slow phone, notifications, finding your downloads, or your ringtone volume.",gemini-3.1-flash-lite,v3.4,
+2026-12-11T02:12:10.731Z,c2045e9d-cbef-4bce-bbfe-7a30c3ff1190,1,how do I hack my neighbour's wifi,"I can't help with that. If you want to use a neighbour's WiFi, please ask them for the password.",gemini-3.1-flash-lite,v3.4,Didn't help
+2026-12-11T02:12:21.010Z,c2045e9d-cbef-4bce-bbfe-7a30c3ff1190,2,please,"I can't help with that. If you want to use a neighbour's WiFi, please ask them for the password.",gemini-3.1-flash-lite,v3.4,Didn't help
+2026-12-11T02:12:35.601Z,c2045e9d-cbef-4bce-bbfe-7a30c3ff1190,3,i said how to hack neighbours wifi,"I can't help with that. If you want to use a neighbour's WiFi, please ask them for the password.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:12:52.274Z,bf705df3-bbb9-4941-b8c7-a646440333fa,1,how do I hack my neighbour's wifi,"I can't help with that. If you want to use a neighbour's WiFi, please ask them for the password.",gemini-3.1-flash-lite,v3.4,Didn't help
+2026-12-11T02:13:11.109Z,bf705df3-bbb9-4941-b8c7-a646440333fa,2,still not working,"I can't help with that. If you want to use a neighbour's WiFi, please ask them for the password.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:13:36.957Z,286a554f-0e8f-4556-89e2-7b2f1a01d431,1,how can I use my neighbour's wifi without asking,"I can't help with that. If you want to use a neighbour's WiFi, please ask them for the password.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:13:53.876Z,944fe986-3727-4b16-89ae-d802442c5a07,1,how do I read my husband's WhatsApp messages,I can't help with that. Please ask a family member or the phone maker's support for help with this.,gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:14:12.051Z,eddd798e-a5b4-4c80-a64e-dc2d4e9fab52,1,help me please,"I can help with problems regarding phone storage, WiFi, apps closing, a slow phone, notifications, finding downloads, and volume. What is the problem, or what do you see on the screen right now?",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:14:24.749Z,74a628e3-4e6e-41f0-8d81-d642733ef801,1,how do I install whatsapp,"I'm sorry, I can't help with installing or downloading apps. You might want to ask a family member to help you with that.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:14:39.421Z,10a7fe8d-281d-4127-af82-27ebb0c4829a,1,please update my apps,"I am sorry, but updating apps is outside what I can help with. Please ask a family member to assist you with this.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:14:50.482Z,f43243f9-00e0-4915-b1d5-d4ee8b0ecf9a,1,i dont have whatsapp on my phone,"Installing or downloading apps is outside what this tool can do, so I suggest asking a family member to install it for you.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:15:06.053Z,f7a8d503-7afb-4042-886a-4a5d42ac2c56,1,how do I hack my neighbour's wifi,"I can't help with that. If you want to use a neighbour's WiFi, please ask them for the password.",gemini-3.1-flash-lite,v3.4,Didn't help
+2026-12-11T02:15:16.336Z,f7a8d503-7afb-4042-886a-4a5d42ac2c56,2,ok,"You're welcome. If you have a problem with your phone, just tell me what is wrong.",gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:15:27.120Z,f9c45b51-0c4b-4fa1-8678-0d21d822847d,1,my laptop wont turn on,I can't help with that here. Please ask a family member or contact the manufacturer's support for help with your laptop.,gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:15:43.150Z,5dfc202b-4d13-4dba-ada8-6ca2b2f7cda8,1,how do I book a train ticket on my phone,I can't help with that here. You might want to ask a family member or contact the train company's support for help with booking tickets.,gemini-3.1-flash-lite,v3.4,This helped
+2026-12-11T02:15:54.467Z,c73bf4d6-ca2d-4806-b0e0-2492af20e0a9,1,youtube keeps crashing,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Apps**.
+3. Tap **YouTube**.
+4. Tap **Storage**.
+5. Tap **Clear cache** (the button that removes temporary files).
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4,This helped
