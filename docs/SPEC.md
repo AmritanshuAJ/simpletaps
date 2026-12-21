@@ -6,7 +6,7 @@ Simple solutions to your everyday phone problems.
 The user types a tech problem in their own words (possibly frustrated, vague, jargon-free). The app returns one simple fix as a short numbered list of plain-language steps. Users are non-technical people, for example parents and grandparents who currently call a family member for help.
 
 ## Scope and output rules: see the prompt file
-The scope (Android only, seven categories, out-of-scope handling) and the output rules (one fix at a time, step format, plain words, closing line, forbidden suggestions) live **only** in `prompts/`. Current version in the app: **v3.4** (`prompts/v3.4.txt`), run 2026-12-11, no fails (tag `v3.4` in GitHub once created). Earlier versions: `v1.txt`, `v2.txt`, `v3.txt`, `v3.1.txt`, `v3.2.txt`, `v3.3.txt`. Prompt tuning stops at v3.4. Anything further waits for the real-phone check and tester evidence.
+The scope (Android only, seven categories, out-of-scope handling) and the output rules (one fix at a time, step format, plain words, closing line, forbidden suggestions) live **only** in `prompts/`. Current version in the app: **v3.4** (`prompts/v3.4.txt`), run 2026-12-11, no fails (tag `v3.4` in GitHub once created). Earlier versions: `v1.txt`, `v2.txt`, `v3.txt`, `v3.1.txt`, `v3.2.txt`, `v3.3.txt`. Prompt tuning paused at v3.4 for the real-phone check. That check (2026-12-19) found label mismatches, so a v4 is planned in `test-runs/real-phone-check-2026-12-19.md`.
 
 - These are the parts that change as I talk to Google AI Studio, so they are not copied here. A copy would drift out of date.
 - The text in `server.ts` must match the current prompt file exactly.
@@ -44,10 +44,10 @@ Accounts, voice input, iOS, multiple phone brands.
 Installing, downloading or updating apps (decided 2026-12-08): the app never guides this. If an app can't be found, it says the app looks like it is not installed, that installing is outside what the tool does, and suggests asking a family member. Implemented in prompt v3. v3 over-applied it (said "not installed" without searching first), so v3.1 narrowed it, and the 2026-12-09 run confirmed the fix.
 
 ## Known limitations (v3.4)
-- **Phone brands.** Menu labels differ between Pixel, Samsung and others, and the model switches between them from run to run. Only the real-phone check and tester logs can size this. Candidate fix: the brand picker above.
-- **Restart steps** ("press and hold the power button") are untested on other phones.
-- **Fixes that can hurt:** `my wifi keeps disconnecting` gave "Forget the network" in 2 of 2 runs (needs the Wi-Fi password, and one answer never says how to reconnect), and storage answers tell the user to delete files without saying which. First candidates for v4 if the real phone or testers confirm them.
-- **Step accuracy** is untested on real phones. The test rubric checks the rules, not whether a step works.
+- **Phone brands.** Confirmed on a Samsung Galaxy F23 (Android 14): 7 of 13 answers worked, 4 needed different labels and 2 failed ("Network & internet" doesn't exist there, it is "Connections"). The answers that worked don't rely on the brand. The Settings search box worked here and is likely common, but it is unverified on other brands. A Samsung-label experiment (`brand-experiment.md`) decides whether the brand picker comes now or later.
+- **Restart steps** ("press and hold the power button") worked on the Samsung Galaxy F23 and are untested on other phones.
+- **Fixes that can hurt:** `my wifi keeps disconnecting` gave "Forget the network" in 3 of 3 runs (needs the Wi-Fi password; never reached on the real phone because an earlier step failed). On the Samsung, the storage screen offers to uninstall apps and delete files and the answer gives no warning. Both are v4 candidates.
+- **Step accuracy:** the test rubric checks the rules, not whether a step works. It was checked on one real phone only (above). Other brands are untested.
 - Small recurring slips: an "or" choice in a step (case 6), "find X and tap", the sign-in steps vary in quality, and a vague message after a refusal gets a list of what the tool can do.
 
 ## Working rules for the AI builder
