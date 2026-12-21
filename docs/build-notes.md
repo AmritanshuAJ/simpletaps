@@ -190,12 +190,25 @@ All inputs are mine, not real users. Each run is graded against the rules in the
 | v3.2 subset | 2026-12-09 | v3.2 | gemini-3.1-flash-lite (18 turns, 16 sessions) | Both changes worked. One wrong answer found ("Storage app", 2 of 2), so not tagged | `test-runs/2026-12-09-v3.2.md` |
 | v3.3 full | 2026-12-10 | v3.3 | gemini-3.1-flash-lite (84 turns, 58 sessions) | 49 pass / 8 partial / 0 fail of 57 graded sessions (1 invalid) | `test-runs/2026-12-10-v3.3.md` |
 | v3.4 full | 2026-12-11 | v3.4 | gemini-3.1-flash-lite (56 turns, 42 sessions) | 34 pass / 7 partial / 0 fail of 41 graded sessions (1 invalid) | `test-runs/2026-12-11-v3.4.md` |
+| v3.4 real phone | 2026-12-19 | v3.4 | gemini-3.1-flash-lite (13 turns, 12 sessions) | Samsung Galaxy F23: 7 work / 4 different labels / 2 fail of 13 | `test-runs/real-phone-check-2026-12-19.md` |
+
+## Real-phone check (2026-12-19)
+Phone: Samsung Galaxy F23, Android 14, English. I followed each v3.4 answer literally. Full write-up: `test-runs/real-phone-check-2026-12-19.md`; log: `2026-12-19-phone-check-raw-log.csv`.
+ 
+- **Result:** of 13 answers, 7 worked, 4 worked with different labels (one of them also risky), 2 failed.
+- **What worked** didn't depend on the brand: the home-screen search, the quick panel, the power button, the Settings search box and a few top-level names that match.
+- **What failed or stalled** used Pixel menu paths: "Network & internet" doesn't exist on this phone (it is "Connections"), "Free up space" is "Fix now" under Device care, "App settings" is "App notifications", and the ring volume slider sits inside "Ringtone".
+- **Storage is risky:** the screen after the answer offers to uninstall apps and delete files, and the answer says nothing about what that does.
+- **The photo answer** names Downloads first, but a photo sent through WhatsApp is in Images.
+- **Verified on this phone:** the restart wording (power button, then Restart).
+- **Not verified:** "Forget the network" (never reached), the sign-in steps, and any other brand.
+- **Decision:** the check sheet's rule (3 or more answers with a stopping label difference) is met, so label dependence is the v4 priority. The Settings search box worked every time it was used on this phone, but I haven't verified it on other brands. After review (2026-12-20) the v4 plan changed: exact labels are wanted for older users, warnings get a red box, and "Forget the network" becomes a later fix with a warning. A Samsung-label experiment (`brand-experiment.md`) runs before v4 is written.
 
 ## Named simplifications (not production-ready because...)
 
 - Logging uses browser localStorage only: data stays on one device, no real database (planned upgrade to a Google Sheet later for testing)
 - Android only, 7 categories (storage, WiFi, app crashing, slow phone, notifications, downloads, ringtone volume). 
-- Icon and button descriptions are not tested across Android brands and versions
+- Steps were tested on one phone only (Samsung Galaxy F23, Android 14); other brands and versions are untested
 - One model, up to 3 attempts on the same model. Frequent 503 and timeout errors seen at some times; a failing request can take about 40 s before the error shows, which is long for a non-technical user. Speed varies by day (median first-chunk 0.75 s on 12-10, 5.9 s on 12-11) and the screen has no "working on it" line yet
 - No real-phone test yet: every step is judged by me from what Android normally shows, so the tests check rules and not whether a step works
 - The model switches between phone-brand menu labels from run to run and there is no brand input
