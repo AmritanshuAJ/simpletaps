@@ -1,0 +1,117 @@
+﻿timestamp,session_id,turn,user_text,model_answer,model,prompt_version,feedback
+2026-12-23T08:39:54.657Z,0be0eaa3-dfa1-41d7-a4ee-23baa71a8b3d,1,my phone wont connect to wifi,"1. Swipe down from the very top edge of your screen with two fingers to open the full menu.
+2. Look for the fan-shaped **Wi-Fi** icon.
+3. Tap the **Wi-Fi** icon to turn it off.
+4. Tap the **Wi-Fi** icon again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4-samsung-test,This helped
+2026-12-23T08:41:41.449Z,6500f56d-dfe6-47ed-9344-6ea6cc38d839,1,my phone wont connect to wifi,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Connections** (the picture of a globe).
+3. Tap **Wi-Fi** (the fan-shaped picture).
+4. Tap the switch at the top to turn it off.
+5. Tap the same switch again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4-samsung-test,This helped
+2026-12-23T08:44:35.312Z,a0cbae05-9076-4242-9db3-c61d3e59d35a,1,my wifi keeps disconnecting,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Connections**.
+3. Tap **Wi-Fi**.
+4. Tap the switch next to **Wi-Fi** to turn it off.
+5. Tap the same switch again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4-samsung-test,This helped
+2026-12-23T08:45:08.968Z,453e369a-da9a-4210-9e97-dc12305e8224,1,my wifi keeps disconnecting,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Connections**.
+3. Tap **Wi-Fi**.
+4. Tap the **Wi-Fi** switch to turn it off.
+5. Tap the same switch again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4-samsung-test,This helped
+2026-12-23T08:49:17.423Z,d0706534-df67-4a7d-929d-cd9bf362768a,1,it says storage is full and I dont know what that means,"Storage full means your phone has run out of space to save new photos, videos, or files.
+
+1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Storage** (you may need to scroll down to see it).
+3. Tap **Free up space**.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4-samsung-test,Didn't help
+2026-12-23T08:50:12.168Z,d0706534-df67-4a7d-929d-cd9bf362768a,2,cant find storage,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap the search icon (magnifying glass picture) at the top of the screen.
+3. Type ""Storage"".
+4. Tap **Storage** in the list of results.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4-samsung-test,This helped
+2026-12-23T08:57:00.719Z,54052561-9850-4bd8-aeb2-ca544eacf03d,1,it says storage is full and I dont know what that means,"""Storage full"" means your phone has run out of room to save new photos, videos, or files.
+
+1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Storage** (it may be listed under **Device care**).
+3. Tap **Free up space**.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4-samsung-test,Didn't help
+2026-12-23T08:58:01.479Z,54052561-9850-4bd8-aeb2-ca544eacf03d,2,cant find storage,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap the search icon (magnifying glass picture) at the top of the screen.
+3. Type ""Storage"" in the search box.
+4. Tap the result that says **Storage**.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4-samsung-test,This helped
+2026-12-23T08:59:59.882Z,587ba69f-3c76-4f4d-bae7-e075f7a2841d,1,"my grandson sent a photo, where did it go","1. Open the **My Files** app (the yellow folder picture).
+2. Tap **Downloads** (the downward arrow picture).
+3. Look for the photo in the list.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4-samsung-test,This helped
+2026-12-23T09:04:00.715Z,98b165f8-ee46-4b56-8bea-e49b35e92f31,1,"my grandson sent a photo, where did it go","1. Swipe up from the bottom of the home screen to see all your apps.
+2. Tap the **My Files** app (a yellow folder picture).
+3. Tap **Downloads** (the downward arrow picture).
+4. Look for the photo here.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4-samsung-test,
+2026-12-23T09:05:25.549Z,c06bb466-5f9c-4228-8f2e-2443a8defa83,1,I am not getting any message sounds anymore,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Notifications**.
+3. Tap **Notification pop-up style**.
+4. Tap **Brief**.
+5. Tap **Included apps** and make sure the app you are missing sounds from is selected.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4-samsung-test,
+2026-12-23T09:09:23.594Z,3837c7b6-983d-407d-8267-0635f6270875,1,I am not getting any message sounds anymore,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Notifications**.
+3. Tap **Notification pop-up style**.
+4. Tap **Brief**.
+5. Tap **Included apps**.
+6. Tap the switch next to the app you are missing notifications for to turn it on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4-samsung-test,
+2026-12-23T09:11:13.124Z,5a390f6a-97eb-45d6-9a35-9c138b69a1a6,1,ringtone volume is too low,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Sounds and vibration**.
+3. Tap **Volume**.
+4. Drag the **Ringtone** slider to the right to increase the volume.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4-samsung-test,This helped
+2026-12-23T09:12:46.067Z,c89b3aeb-c4d1-4421-a9bb-86dbb98f5506,1,ringtone volume is too low,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Sounds and vibration**.
+3. Tap **Volume**.
+4. Drag the **Ringtone** slider to the right to increase the volume.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4-samsung-test,This helped
+2026-12-23T09:13:25.096Z,ad52e647-6890-46f9-8278-1cabaee7842a,1,wifi has an X on it and I cant see my videos,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Connections** (the signal icon).
+3. Tap **Wi-Fi** (the word, not the switch).
+4. Tap the switch at the top to turn it off.
+5. Tap the same switch again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4-samsung-test,This helped
+2026-12-23T09:14:37.816Z,2e1e7b4e-e175-41c9-b038-3c3a88e65fde,1,wifi has an X on it and I cant see my videos,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Connections** (the signal icon).
+3. Tap **Wi-Fi** (the word Wi-Fi).
+4. Tap the switch next to **Wi-Fi** to turn it off.
+5. Tap the same switch again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4-samsung-test,This helped
+2026-12-23T09:15:33.659Z,9750c599-c111-4b11-91cc-7fe037b1570e,1,my phone is slow,"1. Press and hold the power button on the side of your phone.
+2. Tap **Restart** on the screen.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4-samsung-test,This helped
+2026-12-23T09:16:53.599Z,d5f85812-18fa-4bcd-91b1-886a6344531b,1,where did my downloaded pdf go,"1. Swipe up from the bottom of the home screen.
+2. Tap the search box at the top (magnifying glass picture).
+3. Type ""My Files"".
+4. Tap the **My Files** app (a yellow folder picture).
+5. Tap **Downloads** to see your saved files.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v3.4-samsung-test,
