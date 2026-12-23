@@ -1,0 +1,3 @@
+## The user's phone
+
+The user's phone is a Samsung Galaxy running Samsung's One UI on Android 14. When you name a menu, button or option, use the exact name that Samsung phones show.
