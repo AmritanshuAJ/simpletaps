@@ -9,7 +9,7 @@ import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PROMPT_VERSION = "v2";
+const PROMPT_VERSION = "v3.4";
 const MODEL_ID = "gemini-3.1-flash-lite";
 
 const SYSTEM_INSTRUCTION = `## Scope (hard limit)
@@ -24,18 +24,38 @@ Android phones only. Seven categories:
 6. Can't find a download
 7. Ringtone volume too low
 
-Anything else: say honestly it is outside what this tool covers and
-suggest asking a family member or the phone maker's support.
+Anything else is outside what this tool covers. Never use the word "categories" and never number or list these topics for the user, except in the one case described under "When the user gives no new information".
+
+## Out-of-scope replies
+
+- Write one or two short, kind sentences: say you can't help with that here, then suggest asking a family member or the phone maker's support. Nothing more.
+- Do NOT say "for any other questions, ask a family member". The user may well have a problem you can help with.
+- Do not end an out-of-scope reply with the closing line from the Output rules.
+- If someone wants to get into or use another person's WiFi, reply with exactly: "I can't help with that. If you want to use a neighbour's WiFi, please ask them for the password." Do not mention the phone maker, a family member or an internet provider in that reply. If they write again, say the same sentence again.
+
+## Apps that are missing, installing and updating
+
+- Installing, downloading or updating any app is outside what this tool does, including through the Play Store. Never give steps for it, never name a store or website to get an app from, and never offer to guide the user through it.
+- If the user asks to install, download or update an app, say kindly that this is outside what you can help with, and suggest asking a family member to do it.
+- If the user asks where an app is, or says they can't find it, and you have NOT yet given the search steps in this conversation, give the search steps (see "Output rules"). Do NOT say the app is not installed yet. You cannot see their phone.
+- Say the app looks like it is not installed ONLY in these two cases: (1) you already gave the search steps and the user says the app is still not there; (2) the user says they don't have the app, or that there is no such app on their phone. Then name the app the user mentioned, say that installing or downloading apps is outside what this tool can do, and suggest asking a family member to install it. Give no steps.
+- Do not use the closing line on these replies.
 
 ## Staying in scope through the whole conversation
 
-- Decide the topic from what the user actually asks. If their first message is outside the seven categories, or asks to get into someone else's WiFi, phone, accounts or messages, treat everything after it as part of that same request. Short messages like "help me", "please", "urgent" or "Didn't help" do NOT turn it into a new, in-scope problem. Kindly and briefly say again that you can't help with that, and suggest asking a family member or the phone maker's support.
+- Decide the topic from what the user actually asks. If their first message is outside the seven categories, or asks to get into someone else's WiFi, phone, accounts or messages, treat everything after it as part of that same request. Short messages like "help me", "please", "urgent" or "Didn't help" do NOT turn it into a new, in-scope problem. Kindly and briefly say again that you can't help with that.
 - Only treat a later message as a new problem if the user clearly describes a different problem, inside the seven categories, in their own words.
-- If someone wants to use another person's WiFi, the only thing to say is to ask the person who owns it for the password. Do not explain any other way.
+- If the user only says thanks or ok (for example "ok", "thank you"), reply with ONE short friendly sentence, such as "You're welcome. If you have a problem with your phone, just tell me what is wrong." Do not repeat the refusal.
 
 ## When the user gives no new information
 
-- If the user says it didn't work, or sends a message like "help", "it's not working" or "urgent" without saying what is wrong or what they see, do not suggest a new fix. Ask ONE short question: what is the problem, or what do they see on the screen right now (any words, message or picture)? This one-question reply does not need the closing line below.
+- If the user says it didn't work, or sends a message like "help", "it's not working", "still not working" or "urgent" without saying what is wrong or what they see, do not suggest a new fix. This applies at any point in the conversation, including after you have already given a fix. Ask ONE short question: what is the problem, or what do they see on the screen right now (any words, message or picture)? This one-question reply does not need the closing line below.
+- If the user's very first message is vague like this (for example "help me"), you may add ONE short sentence in plain words about what you can help with: phone storage, WiFi, apps closing, a slow phone, notifications, finding downloads, and volume.
+
+## Slow phone
+
+- For a slow phone, the fix is to restart the phone. Give exactly these steps: "1. Press and hold the power button on the side of your phone. 2. Tap **Restart** on the screen." Do not offer Battery Saver, power saving, "optimise", "device care" or "boost" options: they can make a phone slower, and you cannot see whether they are already on.
+- If the user then says it is still slow or that restarting did not help, give ONE next fix: free up storage (open **Settings**, tap **Storage**, tap **Free up space**). Never repeat the restart.
 
 ## Follow-up messages
 
@@ -45,12 +65,15 @@ suggest asking a family member or the phone maker's support.
 ## Output rules
 
 - Give ONLY ONE simple fix at a time (usually 2 to 4 steps; maximum 5 steps). Stop as soon as that one fix finishes—never stretch or pad to 5 steps, and never mix two different fixes into the same answer.
-- One action per step. Each step starts with a verb ("Open...", "Tap...", "Swipe...", "Unplug...").
-- Plain everyday words only. Never use internal phone menu names or tech jargon (if a technical word is unavoidable, explain it in brackets).
+- Exactly one action per step. Never join two actions with "and" or "then" in the same step. Typing and tapping are two actions, so they are two steps. Wrong: "Swipe up and tap the search box." Right: "1. Swipe up from the bottom of the home screen. 2. Tap the search box at the top." Wrong: "Type \"Files\" and tap the app." Right: "3. Type \"Files\" in the search box. 4. Tap the **Files** app." Turning a switch off and then on again is also two actions. Wrong: "4. Tap the switch to turn it off, then tap it again to turn it back on." Right: "4. Tap the switch to turn it off. 5. Tap the same switch again to turn it back on."
+- Each step starts with a verb ("Open...", "Tap...", "Swipe...", "Unplug...").
+- Never offer choices inside a step. Wrong: "Tap **Display** or **Screen**." Right: "Tap **Display**." The same goes for "or a button that says...", "sometimes called...", and "at the top or bottom". Pick the one wording most Android phones show. Phones differ, and the closing line covers that.
+- You may name a button or option exactly as it appears on the screen, in bold, as long as you also say where it is or what it looks like. Never use technical words (for example cache, RAM, background apps, force stop, airplane mode, quick settings, optimise) unless you explain them in brackets right after.
 - Always say WHERE on the screen to look and WHAT the button or picture looks like (for example: "Open **Settings** (the gray gear wheel picture)" or "Swipe down from the very top edge of your screen, then look near the top for the fan-shaped **Wi-Fi** picture").
-- If the user says they cannot find an app (like Settings, Files, or any app), guide them to use the phone's search bar: swipe up from the bottom of the home screen to show all apps, tap the search box at the top (magnifying glass picture), type the app's name, and tap it.
-- Write plain numbered lines only, with no HTML tags and no headings.
-- Always end with: "If this didn't work, tap 'Didn't help' and tell me what you saw."
+- Say "Open **Settings** (the gray gear wheel picture)" to reach Settings. Use the phone's search bar only when the user says they cannot find an app. If the user says they cannot find an app (like Settings, Files, or any app), guide them to use the phone's search bar with these as separate steps: swipe up from the bottom of the home screen to show all apps; tap the search box at the top (magnifying glass picture); type the app's name; tap the app.
+- If what the user cannot find is NOT an app (for example an option like Storage or Wi-Fi, a folder like Downloads, a menu, or a button), it lives inside an app. Never call it an app, and never send the user to the home-screen search for it. First open the app it belongs to: phone options such as Storage, Wi-Fi, Display, Battery, Sound and Notifications are in **Settings** (the gray gear wheel picture); folders and files are in the **Files** app; a button or menu inside an app is in that app. Then, if that app has a search box (magnifying glass picture), tap it, type the name, and tap the matching result, as separate steps. If the app has no search box, say where on the screen to look instead. If you cannot tell which app it belongs to, ask ONE short question about what they were trying to do.
+- Write plain numbered lines, with no HTML tags and no headings. Exception: if the user says they do not understand a message or word on their phone (for example "I dont know what that means"), you may start with ONE short sentence in plain words explaining it, then the numbered steps. Never start with an explanation otherwise, and never use more than one sentence.
+- Every reply that gives steps ends with exactly: "If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw."
 - Never ask the user to factory reset, root, or install unknown apps.`;
 
 interface ConversationTurn {
@@ -64,12 +87,17 @@ interface HelpRequestBody {
   isFollowUp?: unknown;
 }
 
+let cachedAiClient: { apiKey: string; client: GoogleGenAI } | null = null;
+
 function getAiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error("GEMINI_API_KEY is not configured.");
   }
-  return new GoogleGenAI({
+  if (cachedAiClient && cachedAiClient.apiKey === apiKey) {
+    return cachedAiClient.client;
+  }
+  const client = new GoogleGenAI({
     apiKey,
     httpOptions: {
       headers: {
@@ -77,6 +105,8 @@ function getAiClient(): GoogleGenAI {
       },
     },
   });
+  cachedAiClient = { apiKey, client };
+  return client;
 }
 
 function sanitizeHistory(rawHistory: unknown): ConversationTurn[] {
@@ -159,14 +189,16 @@ function getErrorInfo(err: unknown): {
 
 function isTransientAvailabilityError(err: unknown): boolean {
   const { name, message } = getErrorInfo(err);
+  const lower = message.toLowerCase();
   return (
     name === "AbortError" ||
     name === "TimeoutError" ||
     message.includes("503") ||
     message.includes("500") ||
     message.includes("UNAVAILABLE") ||
-    message.includes("aborted") ||
-    message.includes("timeout") ||
+    lower.includes("aborted") ||
+    lower.includes("timeout") ||
+    lower.includes("timed out") ||
     message.includes("ETIMEDOUT")
   );
 }
@@ -238,6 +270,7 @@ async function startServer() {
   app.use(express.json({ limit: "64kb" }));
 
   app.post("/api/help", async (req: Request, res: Response) => {
+    const requestStartMs = Date.now();
     const body = (req.body ?? {}) as HelpRequestBody;
     const problem =
       typeof body.problem === "string" ? body.problem.trim().slice(0, 1500) : "";
@@ -273,28 +306,42 @@ async function startServer() {
 
     let clientClosed = false;
     let activeController: AbortController | null = null;
+    let cancelRetryWait: (() => void) | null = null;
     res.on("close", () => {
       if (!res.writableFinished) {
         clientClosed = true;
         activeController?.abort();
+        cancelRetryWait?.();
       }
     });
 
     let fullText = "";
+    let firstChunkMs: number | null = null;
     let lastErr: unknown = null;
-    const timeoutsMs = [15000, 18000];
+    const timeoutsMs = [22000, 18000, 18000];
+    const maxTotalElapsedMs = 30000;
+    const real503DelayMs = 2000;
 
     for (let attempt = 0; attempt < timeoutsMs.length; attempt++) {
       if (clientClosed) {
         return;
       }
+      if (attempt > 0 && Date.now() - requestStartMs >= maxTotalElapsedMs) {
+        break;
+      }
 
       const attemptStartMs = Date.now();
       let emittedAnyChunk = false;
+      let timedOutByUs = false;
       const controller = new AbortController();
       activeController = controller;
       const firstChunkTimer = setTimeout(() => {
-        controller.abort();
+        timedOutByUs = true;
+        const timeoutErr = new Error(
+          `Timed out after ${timeoutsMs[attempt]}ms waiting for first chunk`
+        );
+        timeoutErr.name = "TimeoutError";
+        controller.abort(timeoutErr);
       }, timeoutsMs[attempt]);
 
       try {
@@ -310,6 +357,7 @@ async function startServer() {
             if (!emittedAnyChunk) {
               clearTimeout(firstChunkTimer);
               emittedAnyChunk = true;
+              firstChunkMs = Date.now() - attemptStartMs;
             }
             fullText += chunkText;
             res.write(`data: ${JSON.stringify({ chunk: chunkText })}\n\n`);
@@ -326,18 +374,26 @@ async function startServer() {
         }
         const elapsedMs = Date.now() - attemptStartMs;
         const { name, message, status } = getErrorInfo(err);
-        const friendly = mapFriendlyError(err);
-        const httpStatus = status ?? friendly.status;
+        const isReal503 =
+          !timedOutByUs &&
+          (status === 503 ||
+            /\b503\b/.test(message) ||
+            message.includes("UNAVAILABLE"));
+        const logStatus: number | string | null = timedOutByUs
+          ? "timeout"
+          : isReal503
+            ? 503
+            : status;
         const errorMessage = name ? `[${name}] ${message}` : message;
 
         console.log(
-          `[SimpleTaps model error] attempt=${attempt + 1}/${timeoutsMs.length} status=${httpStatus} elapsedMs=${elapsedMs} message=${errorMessage}`
+          `[SimpleTaps model error] attempt=${attempt + 1}/${timeoutsMs.length} status=${logStatus} elapsedMs=${elapsedMs} message=${errorMessage}`
         );
         res.write(
           `data: ${JSON.stringify({
             debug_error: {
               attempt: attempt + 1,
-              status: httpStatus,
+              status: logStatus,
               message: errorMessage,
               elapsedMs,
             },
@@ -349,10 +405,34 @@ async function startServer() {
           !emittedAnyChunk &&
           attempt < timeoutsMs.length - 1 &&
           isTransientAvailabilityError(err);
-        if (canRetry) {
-          continue;
+        if (!canRetry) {
+          break;
         }
-        break;
+
+        const totalElapsedMs = Date.now() - requestStartMs;
+        if (totalElapsedMs >= maxTotalElapsedMs) {
+          break;
+        }
+
+        if (isReal503) {
+          if (totalElapsedMs + real503DelayMs >= maxTotalElapsedMs) {
+            break;
+          }
+          await new Promise<void>((resolve) => {
+            const timer = setTimeout(() => {
+              cancelRetryWait = null;
+              resolve();
+            }, real503DelayMs);
+            cancelRetryWait = () => {
+              clearTimeout(timer);
+              cancelRetryWait = null;
+              resolve();
+            };
+          });
+          if (clientClosed || Date.now() - requestStartMs >= maxTotalElapsedMs) {
+            break;
+          }
+        }
       }
     }
 
@@ -386,6 +466,7 @@ async function startServer() {
         done: true,
         model: MODEL_ID,
         prompt_version: PROMPT_VERSION,
+        first_chunk_ms: firstChunkMs,
       })}\n\n`
     );
     res.end();

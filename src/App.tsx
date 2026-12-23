@@ -310,6 +310,7 @@ export default function App() {
       let accumulated = "";
       let answeredModel = "";
       let answeredPromptVersion = "";
+      let firstChunkMs: number | null = null;
       let streamError: string | null = null;
 
       while (true) {
@@ -337,9 +338,10 @@ export default function App() {
             done?: boolean;
             model?: string;
             prompt_version?: string;
+            first_chunk_ms?: number | null;
             debug_error?: {
               attempt?: number;
-              status: number | null;
+              status: number | string | null;
               message: string;
               elapsedMs: number;
             };
@@ -368,6 +370,10 @@ export default function App() {
           if (payload.prompt_version) {
             answeredPromptVersion = payload.prompt_version;
           }
+
+          if (typeof payload.first_chunk_ms === "number") {
+            firstChunkMs = payload.first_chunk_ms;
+          }
         }
 
         if (streamError) {
@@ -382,6 +388,10 @@ export default function App() {
       const finalText = accumulated.trim();
       if (!finalText) {
         throw new Error("No steps were returned. Please try asking again.");
+      }
+
+      if (firstChunkMs !== null) {
+        console.log("[SimpleTaps first-chunk ms]", firstChunkMs);
       }
 
       setEntries([
