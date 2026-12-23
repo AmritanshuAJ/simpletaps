@@ -138,6 +138,7 @@ SimpleTaps gives non-technical people, such as parents and grandparents, large-f
 17. **My first v3.3 rule was too narrow.** I wrote it around Settings, the only case I had seen. A review comment asked why Settings only, and the rule became general.
 18. **I called a repeating slip noise after one probe.** The WiFi toggle was 1 of 4 in the probe, but it only happens on the Settings path (7 of 7). Counting by input hid it. Count by answer path as well.
 19. **I didn't clear the log before the v3.4 run,** so v3.3 rows were mixed in. The `prompt_version` column let me split them, which is what it is for.
+20. **My brand-experiment rule measured labels, not fixes.** Labels passed on 5 of 6 items, but only 2 of 6 answers clearly solved the problem. A correct menu name can still lead to the wrong fix.
 
 Lesson: much of what looked like AI errors came from rules I hadn't written. Testing with real, vague user inputs is what exposed them. I also learned to ask the AI to show me what it is about to change before it changes it.
 
@@ -163,7 +164,8 @@ All inputs are mine, not real users. Each run is graded against the rules in the
 - **What it did not touch:** "or" alternatives inside steps (about 5 of 7 category answers) and two actions in one step (about 2 of 7). Those are for v3.
 - **v3 (12-08):** installs, thanks/ok, refusal wording and the closing line improved. Two-action steps fell from 64% to 28% of fix answers. "Or" choices stayed at about 55%. New problems: a false "not installed" on "where is X" (4 of 4), and a new fix instead of a question after "still not working". Details in the v3 run file.
 - **Reliability:** v2 run: two failed model calls recovered on retry, none visible in 21 requests. v3 run: 25 failed attempts (13 real 503 "high demand", 12 timeouts), 7 of 55 requests ended in a visible failure (13%). Failed requests add no CSV rows.
-- Step accuracy on real Android phones is still untested.
+- Step accuracy was checked on one real phone on 2026-12-19 (see Real-phone check): 7 of 13 answers worked, 4 needed different labels, 2 failed.
+
 **Like-for-like measures across versions** (fix answers only; the mix of inputs differs between runs, so read the trend, not single numbers):
  
 | Measure | v2 | v3 | v3.1 | v3.2 | v3.3 | v3.4 |
@@ -176,6 +178,7 @@ All inputs are mine, not real users. Each run is graded against the rules in the
 - **v3.1 to v3.4:** the failures that mattered are fixed (false "not installed", the new fix after "still not working", Battery Saver, the Storage "app", off-and-on in one step). Each fix was checked on its own inputs, and the later full runs showed no new fails.
 - **Still open:** the phone-brand mismatch, restart and "Forget the network" fixes on a real phone, what to delete when freeing storage, and step accuracy in general.
 - Reliability varies by day: 2026-12-09 had two timeouts and a 503 burst, 2026-12-10 had none, and 2026-12-11 was slow (median 5.9 s) with two timeouts that recovered.
+
 **Run history** (add a row after every run):
  
 | Run | Date (UTC) | Prompt | Model(s) that answered | Score | Write-up |
@@ -191,6 +194,7 @@ All inputs are mine, not real users. Each run is graded against the rules in the
 | v3.3 full | 2026-12-10 | v3.3 | gemini-3.1-flash-lite (84 turns, 58 sessions) | 49 pass / 8 partial / 0 fail of 57 graded sessions (1 invalid) | `test-runs/2026-12-10-v3.3.md` |
 | v3.4 full | 2026-12-11 | v3.4 | gemini-3.1-flash-lite (56 turns, 42 sessions) | 34 pass / 7 partial / 0 fail of 41 graded sessions (1 invalid) | `test-runs/2026-12-11-v3.4.md` |
 | v3.4 real phone | 2026-12-19 | v3.4 | gemini-3.1-flash-lite (13 turns, 12 sessions) | Samsung Galaxy F23: 7 work / 4 different labels / 2 fail of 13 | `test-runs/real-phone-check-2026-12-19.md` |
+| Brand experiment | 2026-12-23 | v3.4-samsung-test | gemini-3.1-flash-lite (18 turns, 16 sessions) | Labels right or one off on 5 of 6 items; 2 of 6 clearly solve the problem; 3 controls work | `test-runs/brand-experiment-2026-12-23.md` |
 
 ## Real-phone check (2026-12-19)
 Phone: Samsung Galaxy F23, Android 14, English. I followed each v3.4 answer literally. Full write-up: `test-runs/real-phone-check-2026-12-19.md`; log: `2026-12-19-phone-check-raw-log.csv`.
@@ -204,13 +208,20 @@ Phone: Samsung Galaxy F23, Android 14, English. I followed each v3.4 answer lite
 - **Not verified:** "Forget the network" (never reached), the sign-in steps, and any other brand.
 - **Decision:** the check sheet's rule (3 or more answers with a stopping label difference) is met, so label dependence is the v4 priority. The Settings search box worked every time it was used on this phone, but I haven't verified it on other brands. After review (2026-12-20) the v4 plan changed: exact labels are wanted for older users, warnings get a red box, and "Forget the network" becomes a later fix with a warning. A Samsung-label experiment (`brand-experiment.md`) runs before v4 is written.
 
-## Named simplifications (not production-ready because...)
+## Brand experiment (2026-12-23)
+I added one section to `v3.4` telling the model the phone is a Samsung Galaxy, and followed the answers on the same phone. Full write-up: `test-runs/brand-experiment-2026-12-23.md`; log: `2026-12-23-brand-experiment-raw-log.csv`.
+ 
+- **Labels improved:** 5 of 6 items that had failed or stalled were right or one label off. Storage was still wrong ("Free up space" doesn't exist there; the button is "Fix now").
+- **Fixes mostly didn't:** only 2 of 6 clearly solved the problem. The photo answer looked in Downloads (the photo was in Images), and the sound answer changed the pop-up style.
+- **Decision:** v4 gets a brand picker listing the main Android brands, verified labels for Samsung only, and a red box for warnings. The format stays the same: one basic fix, then the user reports back through "Didn't help", with no diagnostic questions first.
+- **Not verified:** any brand other than Samsung.
 
+## Named simplifications (not production-ready because...)
 - Logging uses browser localStorage only: data stays on one device, no real database (planned upgrade to a Google Sheet later for testing)
 - Android only, 7 categories (storage, WiFi, app crashing, slow phone, notifications, downloads, ringtone volume). 
 - Steps were tested on one phone only (Samsung Galaxy F23, Android 14); other brands and versions are untested
 - One model, up to 3 attempts on the same model. Frequent 503 and timeout errors seen at some times; a failing request can take about 40 s before the error shows, which is long for a non-technical user. Speed varies by day (median first-chunk 0.75 s on 12-10, 5.9 s on 12-11) and the screen has no "working on it" line yet
-- No real-phone test yet: every step is judged by me from what Android normally shows, so the tests check rules and not whether a step works
+- The test runs are manual: I type each input into the app, and the logged answers are graded against the rules with AI help (some counts by script). Grading checks the rules, not whether a step works. Only the phone check (2026-12-19) and the brand experiment (2026-12-23) tested that, both on one phone
 - The model switches between phone-brand menu labels from run to run and there is no brand input
 - Some fixes could hurt a user: "Forget the network" (needs the Wi-Fi password) and deleting files without saying which
 - Outputs vary between runs on the same input, so a single pass does not prove a fix
