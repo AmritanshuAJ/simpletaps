@@ -14,6 +14,7 @@ The scope (Android only, seven categories, out-of-scope handling) and the output
 
 ## UI requirements
 - One text box and one big "Help me" button.
+- While an answer loads, show "Finding simple steps for you..." (built).
 - Answer shown as a numbered list, in large readable text (at least 20px), high contrast, usable on a narrow phone screen.
 - Two buttons under the answer: "This helped" and "Didn't help". A line above them asks "Did this fix your problem?". The helped metric is still unreliable, see the v1 and v2 test runs.
 - A "New question" button.
@@ -22,7 +23,6 @@ The scope (Android only, seven categories, out-of-scope handling) and the output
 - Name shown as plain text at the top, no logo.
 
 ### Planned before testers (not built yet)
-- A plain "Working on it..." line while waiting. First-chunk time was a median of 0.75 s on 2026-12-10 but 5.9 s on 2026-12-11, and a failed request can take about 40 s.
 - An error message that says what to do next.
 - "Download log" and "Clear log" hidden from testers.
 - Large text, high contrast and big tap targets checked at phone width.
