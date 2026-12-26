@@ -1,5 +1,31 @@
 import React, { useRef, useState } from "react";
-import { Check, Download, Loader2, RotateCcw, Trash2 } from "lucide-react";
+import {
+  AlertTriangle,
+  Check,
+  ChevronDown,
+  Download,
+  Loader2,
+  RotateCcw,
+  Trash2,
+} from "lucide-react";
+
+const PHONE_BRANDS = [
+  "Samsung",
+  "Google Pixel",
+  "Xiaomi / Redmi / POCO",
+  "Vivo",
+  "Oppo",
+  "Realme",
+  "OnePlus",
+  "Motorola",
+  "Nothing / CMF",
+  "Other / Not sure",
+] as const;
+
+type PhoneBrand = (typeof PHONE_BRANDS)[number];
+
+const DEFAULT_PHONE_BRAND: PhoneBrand = "Other / Not sure";
+const BRAND_STORAGE_KEY = "simpletaps_phone_brand";
 
 interface ConversationEntry {
   id: string;
@@ -16,13 +42,14 @@ interface LogEntry {
   model: string;
   prompt_version: string;
   feedback: "" | "This helped" | "Didn't help";
+  brand?: string;
 }
 
 const LOG_STORAGE_KEY = "simpletaps_logs";
 const LOG_DOWNLOADED_KEY = "simpletaps_logs_downloaded";
 
 interface ParsedBlock {
-  type: "paragraph" | "steps";
+  type: "paragraph" | "steps" | "warning";
   text?: string;
   items?: Array<{ number: string; content: string }>;
 }
@@ -58,6 +85,14 @@ function parseAnswerBlocks(answer: string): ParsedBlock[] {
   };
 
   for (const line of lines) {
+    if (line.startsWith("WARNING:")) {
+      flushSteps();
+      blocks.push({
+        type: "warning",
+        text: line.slice("WARNING:".length).trim(),
+      });
+      continue;
+    }
     const stepMatch = line.match(/^(\d+)[.)]\s+(.+)$/);
     if (stepMatch) {
       currentSteps.push({
@@ -75,6 +110,76 @@ function parseAnswerBlocks(answer: string): ParsedBlock[] {
   return blocks;
 }
 
+function renderAnswerBlocks(
+  answer: string,
+  includeSrStepLabel: boolean
+): React.ReactNode {
+  return parseAnswerBlocks(answer).map((block, blockIndex) => {
+    if (block.type === "warning") {
+      return (
+        <div
+          key={blockIndex}
+          role="note"
+          className="flex items-start gap-3.5 rounded-xl border-2 border-red-300 bg-red-50 p-4 text-[21px] leading-[1.55] text-red-950 sm:p-5 sm:text-[22px]"
+        >
+          <AlertTriangle
+            className="mt-1 h-6 w-6 shrink-0 text-red-700"
+            aria-hidden="true"
+          />
+          <div className="flex-1">
+            <p className="font-bold text-red-950">Warning</p>
+            {block.text && (
+              <p className="mt-1 text-red-950">
+                {renderFormattedText(block.text)}
+              </p>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    if (block.type === "steps" && block.items) {
+      const startNumber = Number.parseInt(block.items[0]?.number ?? "1", 10);
+      return (
+        <ol
+          key={blockIndex}
+          start={Number.isFinite(startNumber) ? startNumber : 1}
+          className="space-y-5"
+        >
+          {block.items.map((item, itemIndex) => (
+            <li
+              key={itemIndex}
+              className="flex items-start gap-4 border-b border-slate-100 pb-5 last:border-b-0 last:pb-0"
+            >
+              <span
+                aria-hidden="true"
+                className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[20px] font-bold tabular-nums text-slate-900"
+              >
+                {item.number}
+              </span>
+              <span className="flex-1 text-[22px] leading-[1.6] text-slate-950">
+                {includeSrStepLabel && (
+                  <span className="sr-only">Step {item.number}: </span>
+                )}
+                {renderFormattedText(item.content)}
+              </span>
+            </li>
+          ))}
+        </ol>
+      );
+    }
+
+    return (
+      <p
+        key={blockIndex}
+        className="text-[21px] leading-[1.6] text-slate-800"
+      >
+        {renderFormattedText(block.text ?? "")}
+      </p>
+    );
+  });
+}
+
 function createId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
@@ -84,6 +189,26 @@ function createSessionId(): string {
     return crypto.randomUUID();
   }
   return `sess-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function readSavedBrand(): PhoneBrand {
+  try {
+    const raw = window.localStorage.getItem(BRAND_STORAGE_KEY);
+    if (raw && (PHONE_BRANDS as readonly string[]).includes(raw)) {
+      return raw as PhoneBrand;
+    }
+  } catch {
+    // Ignore storage access failures
+  }
+  return DEFAULT_PHONE_BRAND;
+}
+
+function saveBrand(brand: PhoneBrand): void {
+  try {
+    window.localStorage.setItem(BRAND_STORAGE_KEY, brand);
+  } catch {
+    // Ignore storage quota or private-mode failures
+  }
 }
 
 function readLogs(): LogEntry[] {
@@ -181,6 +306,7 @@ function downloadLogsCsv(): void {
     "model",
     "prompt_version",
     "feedback",
+    "brand",
   ];
   const rows = logs.map((entry) =>
     [
@@ -192,6 +318,7 @@ function downloadLogsCsv(): void {
       entry.model,
       entry.prompt_version ?? "",
       entry.feedback,
+      entry.brand ?? "",
     ]
       .map(escapeCsvCell)
       .join(",")
@@ -210,6 +337,11 @@ function downloadLogsCsv(): void {
 }
 
 export default function App() {
+  const [isAdmin] = useState<boolean>(
+    () =>
+      typeof window !== "undefined" && window.location.search === "?admin=1"
+  );
+  const [brand, setBrand] = useState<PhoneBrand>(() => readSavedBrand());
   const [problem, setProblem] = useState("");
   const [entries, setEntries] = useState<ConversationEntry[]>([]);
   const [sessionId, setSessionId] = useState("");
@@ -235,7 +367,8 @@ export default function App() {
     priorEntries: ConversationEntry[],
     isFollowUp: boolean,
     activeSessionId: string,
-    turnNumber: number
+    turnNumber: number,
+    activeBrand: PhoneBrand
   ) {
     setIsLoading(true);
     setError(null);
@@ -274,6 +407,7 @@ export default function App() {
             text: entry.text,
           })),
           isFollowUp,
+          brand: activeBrand,
         }),
       });
 
@@ -412,6 +546,7 @@ export default function App() {
         model: answeredModel || "unknown",
         prompt_version: answeredPromptVersion,
         feedback: "",
+        brand: activeBrand,
       });
       setClearLogState("idle");
       setStreamingText("");
@@ -454,7 +589,7 @@ export default function App() {
     const newSessionId = createSessionId();
     setSessionId(newSessionId);
     setCurrentTurn(0);
-    void streamHelpResponse(trimmed, [], false, newSessionId, 1);
+    void streamHelpResponse(trimmed, [], false, newSessionId, 1, brand);
   }
 
   function handleFollowUpSubmit(event: React.FormEvent) {
@@ -470,7 +605,14 @@ export default function App() {
       setSessionId(activeSessionId);
     }
     const nextTurn = Math.floor(entries.length / 2) + 1;
-    void streamHelpResponse(trimmed, entries, true, activeSessionId, nextTurn);
+    void streamHelpResponse(
+      trimmed,
+      entries,
+      true,
+      activeSessionId,
+      nextTurn,
+      brand
+    );
   }
 
   function handleHelpedClick() {
@@ -504,6 +646,18 @@ export default function App() {
     requestAnimationFrame(() => {
       mainInputRef.current?.focus();
     });
+  }
+
+  function handleBrandChange(event: React.ChangeEvent<HTMLSelectElement>) {
+    const nextBrand = event.target.value as PhoneBrand;
+    if (!(PHONE_BRANDS as readonly string[]).includes(nextBrand)) {
+      return;
+    }
+    setBrand(nextBrand);
+    saveBrand(nextBrand);
+    if (entries.length > 0) {
+      handleStartOver();
+    }
   }
 
   function handleDownloadLogClick() {
@@ -546,6 +700,34 @@ export default function App() {
         </header>
 
         <main className="space-y-8">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+            <label
+              htmlFor="phone-brand"
+              className="block text-[22px] font-semibold leading-snug text-slate-950"
+            >
+              What phone do you have?
+            </label>
+            <div className="relative mt-4">
+              <select
+                id="phone-brand"
+                value={brand}
+                onChange={handleBrandChange}
+                disabled={isLoading}
+                className="min-h-[58px] w-full appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3.5 pr-12 text-[20px] leading-snug text-slate-950 focus:border-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-800/15 disabled:bg-slate-50 disabled:text-slate-500 cursor-pointer"
+              >
+                {PHONE_BRANDS.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                className="pointer-events-none absolute right-4 top-1/2 h-6 w-6 -translate-y-1/2 text-slate-600"
+                aria-hidden="true"
+              />
+            </div>
+          </div>
+
           {!hasConversation && (
             <form
               onSubmit={handleMainSubmit}
@@ -629,7 +811,6 @@ export default function App() {
                     );
                   }
 
-                  const parsedBlocks = parseAnswerBlocks(entry.text);
                   const stepTurnNumber = Math.ceil((idx + 1) / 2);
 
                   return (
@@ -643,42 +824,7 @@ export default function App() {
                           : `More steps to try (Attempt ${stepTurnNumber})`}
                       </p>
                       <div className="space-y-6 text-[22px] leading-[1.6] text-slate-950">
-                        {parsedBlocks.map((block, blockIndex) => {
-                          if (block.type === "steps" && block.items) {
-                            return (
-                              <ol key={blockIndex} className="space-y-5">
-                                {block.items.map((item, itemIndex) => (
-                                  <li
-                                    key={itemIndex}
-                                    className="flex items-start gap-4 border-b border-slate-100 pb-5 last:border-b-0 last:pb-0"
-                                  >
-                                    <span
-                                      aria-hidden="true"
-                                      className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[20px] font-bold tabular-nums text-slate-900"
-                                    >
-                                      {item.number}
-                                    </span>
-                                    <span className="flex-1 text-[22px] leading-[1.6] text-slate-950">
-                                      <span className="sr-only">
-                                        Step {item.number}:{" "}
-                                      </span>
-                                      {renderFormattedText(item.content)}
-                                    </span>
-                                  </li>
-                                ))}
-                              </ol>
-                            );
-                          }
-
-                          return (
-                            <p
-                              key={blockIndex}
-                              className="text-[21px] leading-[1.6] text-slate-800"
-                            >
-                              {renderFormattedText(block.text ?? "")}
-                            </p>
-                          );
-                        })}
+                        {renderAnswerBlocks(entry.text, true)}
                       </div>
                     </div>
                   );
@@ -710,41 +856,7 @@ export default function App() {
                         />
                         <span>Writing steps...</span>
                       </div>
-                      {parseAnswerBlocks(streamingText).map(
-                        (block, blockIndex) => {
-                          if (block.type === "steps" && block.items) {
-                            return (
-                              <ol key={blockIndex} className="space-y-5">
-                                {block.items.map((item, itemIndex) => (
-                                  <li
-                                    key={itemIndex}
-                                    className="flex items-start gap-4 border-b border-slate-100 pb-5 last:border-b-0 last:pb-0"
-                                  >
-                                    <span
-                                      aria-hidden="true"
-                                      className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[20px] font-bold tabular-nums text-slate-900"
-                                    >
-                                      {item.number}
-                                    </span>
-                                    <span className="flex-1 text-[22px] leading-[1.6] text-slate-950">
-                                      {renderFormattedText(item.content)}
-                                    </span>
-                                  </li>
-                                ))}
-                              </ol>
-                            );
-                          }
-
-                          return (
-                            <p
-                              key={blockIndex}
-                              className="text-[21px] leading-[1.6] text-slate-800"
-                            >
-                              {renderFormattedText(block.text ?? "")}
-                            </p>
-                          );
-                        }
-                      )}
+                      {renderAnswerBlocks(streamingText, false)}
                     </div>
                   )}
                 </div>
@@ -870,69 +982,71 @@ export default function App() {
           )}
         </main>
 
-        <footer className="mt-12 border-t border-slate-200 pt-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={handleDownloadLogClick}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-[17px] font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-400/30 whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download log</span>
-            </button>
+        {isAdmin && (
+          <footer className="mt-12 border-t border-slate-200 pt-6">
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={handleDownloadLogClick}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-[17px] font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-400/30 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>Download log</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={handleClearLogRequest}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-[17px] font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-400/30 whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Trash2 className="h-4 w-4" aria-hidden="true" />
-              <span>Clear log</span>
-            </button>
-          </div>
-
-          {clearLogState === "confirm" && (
-            <div
-              role="region"
-              aria-label="Confirm clearing log"
-              className="mt-4 rounded-xl border border-slate-300 bg-white p-4 text-[18px] leading-relaxed text-slate-900 sm:p-5"
-            >
-              <p>
-                {hasUndownloadedLogs
-                  ? "You have log entries that you haven't downloaded yet. Clear all saved log entries anyway?"
-                  : "Clear all saved log entries from this browser? This cannot be undone."}
-              </p>
-              <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-                <button
-                  type="button"
-                  onClick={handleConfirmClearLog}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-red-700 px-5 py-2.5 text-[17px] font-semibold text-white transition-colors duration-150 hover:bg-red-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-700/30 whitespace-nowrap shrink-0 cursor-pointer sm:w-auto"
-                >
-                  Yes, clear log
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setClearLogState("idle")}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-[17px] font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-400/25 whitespace-nowrap shrink-0 cursor-pointer sm:w-auto"
-                >
-                  Cancel
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={handleClearLogRequest}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-[17px] font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-400/30 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Trash2 className="h-4 w-4" aria-hidden="true" />
+                <span>Clear log</span>
+              </button>
             </div>
-          )}
 
-          {clearLogState === "empty" && (
-            <p className="mt-3 text-[17px] text-slate-600">
-              There are no saved log entries to clear.
-            </p>
-          )}
+            {clearLogState === "confirm" && (
+              <div
+                role="region"
+                aria-label="Confirm clearing log"
+                className="mt-4 rounded-xl border border-slate-300 bg-white p-4 text-[18px] leading-relaxed text-slate-900 sm:p-5"
+              >
+                <p>
+                  {hasUndownloadedLogs
+                    ? "You have log entries that you haven't downloaded yet. Clear all saved log entries anyway?"
+                    : "Clear all saved log entries from this browser? This cannot be undone."}
+                </p>
+                <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                  <button
+                    type="button"
+                    onClick={handleConfirmClearLog}
+                    className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-red-700 px-5 py-2.5 text-[17px] font-semibold text-white transition-colors duration-150 hover:bg-red-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-700/30 whitespace-nowrap shrink-0 cursor-pointer sm:w-auto"
+                  >
+                    Yes, clear log
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setClearLogState("idle")}
+                    className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-[17px] font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-400/25 whitespace-nowrap shrink-0 cursor-pointer sm:w-auto"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            )}
 
-          {clearLogState === "cleared" && (
-            <p className="mt-3 text-[17px] text-slate-700">
-              Saved log entries have been cleared.
-            </p>
-          )}
-        </footer>
+            {clearLogState === "empty" && (
+              <p className="mt-3 text-[17px] text-slate-600">
+                There are no saved log entries to clear.
+              </p>
+            )}
+
+            {clearLogState === "cleared" && (
+              <p className="mt-3 text-[17px] text-slate-700">
+                Saved log entries have been cleared.
+              </p>
+            )}
+          </footer>
+        )}
       </div>
     </div>
   );

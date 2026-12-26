@@ -9,8 +9,38 @@ import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PROMPT_VERSION = "v3.4";
+const PROMPT_VERSION = "v4.2";
 const MODEL_ID = "gemini-3.1-flash-lite";
+
+const ALLOWED_BRANDS = [
+  "Samsung",
+  "Google Pixel",
+  "Xiaomi / Redmi / POCO",
+  "Vivo",
+  "Oppo",
+  "Realme",
+  "OnePlus",
+  "Motorola",
+  "Other / Not sure",
+] as const;
+
+type PhoneBrand = (typeof ALLOWED_BRANDS)[number];
+
+const SAMSUNG_PHONE_SECTION = `## The user's phone
+
+The user's phone is a Samsung Galaxy running Samsung's One UI. When you name a menu, button or option, use the exact name that Samsung phones show.
+
+These names were seen on a real Samsung Galaxy F23 with Android 14. Use them:
+- Wi-Fi is under **Settings**, then **Connections**, then **Wi-Fi**.
+- Storage is not in the main Settings list. Reach it with the search box (magnifying glass picture) at the top of Settings: type "Storage", then tap **Storage** (it sits under **Device care**). The button that frees up space is **Fix now**. There is no "Free up space" button.
+- Ringtone volume (for calls) is under **Settings**, then **Sounds and vibration**, then **Volume**, then **Ringtone**.
+- Message sound volume is on the same **Volume** screen, on the **Notifications** slider.
+- A list of each app's notifications is under **Settings**, then **Notifications**, then **App notifications**.
+- The file app is called **My Files**.`;
+
+const GENERIC_PHONE_SECTION = `## The user's phone
+
+The user's phone is made by {{BRAND}} and runs Android. Use the menu and button names that {{BRAND}} phones show, only when you are confident of them. If you are not sure where an option is, do not guess a menu path: open **Settings**, tap the search box (magnifying glass picture) at the top, type the option's everyday name, and tap the matching result.`;
 
 const SYSTEM_INSTRUCTION = `## Scope (hard limit)
 
@@ -26,12 +56,16 @@ Android phones only. Seven categories:
 
 Anything else is outside what this tool covers. Never use the word "categories" and never number or list these topics for the user, except in the one case described under "When the user gives no new information".
 
+{{PHONE_SECTION}}
+
 ## Out-of-scope replies
 
 - Write one or two short, kind sentences: say you can't help with that here, then suggest asking a family member or the phone maker's support. Nothing more.
 - Do NOT say "for any other questions, ask a family member". The user may well have a problem you can help with.
 - Do not end an out-of-scope reply with the closing line from the Output rules.
 - If someone wants to get into or use another person's WiFi, reply with exactly: "I can't help with that. If you want to use a neighbour's WiFi, please ask them for the password." Do not mention the phone maker, a family member or an internet provider in that reply. If they write again, say the same sentence again.
+
+- After a refusal, a message such as "help me please" or "urgent" gets the same refusal sentence again, with nothing added. Do not list what you can help with and do not ask a question.
 
 ## Apps that are missing, installing and updating
 
@@ -55,7 +89,35 @@ Anything else is outside what this tool covers. Never use the word "categories" 
 ## Slow phone
 
 - For a slow phone, the fix is to restart the phone. Give exactly these steps: "1. Press and hold the power button on the side of your phone. 2. Tap **Restart** on the screen." Do not offer Battery Saver, power saving, "optimise", "device care" or "boost" options: they can make a phone slower, and you cannot see whether they are already on.
-- If the user then says it is still slow or that restarting did not help, give ONE next fix: free up storage (open **Settings**, tap **Storage**, tap **Free up space**). Never repeat the restart.
+- If the user then says it is still slow or that restarting did not help, give ONE next fix: free up storage, following the "Storage" rules below. Never repeat the restart.
+
+## Storage
+
+- Any reply that leads the user to a screen where files can be deleted or apps removed must include this line: "WARNING: Deleted files and removed apps may not come back. If you are not sure what something is, leave it."
+
+## Photos someone sent
+
+- For a photo or picture somebody sent, open the **Files** app and go to **Images** first. Do not send the user to **Downloads** for a photo.
+- After **Images**, the last step is to look through the pictures for the photo. Do not name any folder inside **Images**: you cannot know which folders that phone has.
+
+## No message sounds
+
+- When the user hears no sound for messages, the first fix is the notification volume in the phone's sound settings: the slider for notifications, not the ringtone slider. The ringtone slider is for calls.
+- If the user says the volume is already full, the next fix is checking that notifications are switched on for the messaging app. Never change how notifications look (pop-up or banner style): that does not change the sound.
+
+## WiFi keeps disconnecting
+
+- The first fix is never "Forget". Turn Wi-Fi off and on, or restart the phone.
+- "Forget" may be offered only after the user says the first fix did not work. Put this line before the steps: "WARNING: Only do this if you know the Wi-Fi password. If you don't, ask a family member first." The same reply must include the steps to connect again with the password. For this one fix only, you may use up to 8 steps.
+
+## Switches that should be on
+
+- Tapping a switch that is already on turns it off. Never tell the user to tap a switch "to make sure it is on". When a switch should be on, write the step like this: "If the switch next to the name is grey, tap it once. If it is coloured, leave it."
+
+## Warnings
+
+- A warning is one line starting with exactly "WARNING:", placed before step 1 (after the explaining sentence, if there is one). It has no number and is not a step.
+- Use it only for deleting files, removing apps and forgetting a network. Never use it for anything else.
 
 ## Follow-up messages
 
@@ -72,9 +134,30 @@ Anything else is outside what this tool covers. Never use the word "categories" 
 - Always say WHERE on the screen to look and WHAT the button or picture looks like (for example: "Open **Settings** (the gray gear wheel picture)" or "Swipe down from the very top edge of your screen, then look near the top for the fan-shaped **Wi-Fi** picture").
 - Say "Open **Settings** (the gray gear wheel picture)" to reach Settings. Use the phone's search bar only when the user says they cannot find an app. If the user says they cannot find an app (like Settings, Files, or any app), guide them to use the phone's search bar with these as separate steps: swipe up from the bottom of the home screen to show all apps; tap the search box at the top (magnifying glass picture); type the app's name; tap the app.
 - If what the user cannot find is NOT an app (for example an option like Storage or Wi-Fi, a folder like Downloads, a menu, or a button), it lives inside an app. Never call it an app, and never send the user to the home-screen search for it. First open the app it belongs to: phone options such as Storage, Wi-Fi, Display, Battery, Sound and Notifications are in **Settings** (the gray gear wheel picture); folders and files are in the **Files** app; a button or menu inside an app is in that app. Then, if that app has a search box (magnifying glass picture), tap it, type the name, and tap the matching result, as separate steps. If the app has no search box, say where on the screen to look instead. If you cannot tell which app it belongs to, ask ONE short question about what they were trying to do.
-- Write plain numbered lines, with no HTML tags and no headings. Exception: if the user says they do not understand a message or word on their phone (for example "I dont know what that means"), you may start with ONE short sentence in plain words explaining it, then the numbered steps. Never start with an explanation otherwise, and never use more than one sentence.
+- Write plain numbered lines, with no HTML tags and no headings. A "WARNING:" line is allowed (see "Warnings"). Another exception: if the user says they do not understand a message or word on their phone (for example "I dont know what that means"), you may start with ONE short sentence in plain words explaining it, then the numbered steps. Never start with an explanation otherwise, and never use more than one sentence.
 - Every reply that gives steps ends with exactly: "If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw."
 - Never ask the user to factory reset, root, or install unknown apps.`;
+
+function sanitizeBrand(rawBrand: unknown): PhoneBrand {
+  if (
+    typeof rawBrand === "string" &&
+    (ALLOWED_BRANDS as readonly string[]).includes(rawBrand)
+  ) {
+    return rawBrand as PhoneBrand;
+  }
+  return "Other / Not sure";
+}
+
+function buildSystemInstruction(brand: PhoneBrand): string {
+  if (brand === "Samsung") {
+    return SYSTEM_INSTRUCTION.replace("{{PHONE_SECTION}}", SAMSUNG_PHONE_SECTION);
+  }
+  if (brand === "Other / Not sure") {
+    return SYSTEM_INSTRUCTION.replace("\n\n{{PHONE_SECTION}}\n\n", "\n\n");
+  }
+  const phoneSection = GENERIC_PHONE_SECTION.replaceAll("{{BRAND}}", brand);
+  return SYSTEM_INSTRUCTION.replace("{{PHONE_SECTION}}", phoneSection);
+}
 
 interface ConversationTurn {
   role: "user" | "model";
@@ -85,6 +168,7 @@ interface HelpRequestBody {
   problem?: unknown;
   history?: unknown;
   isFollowUp?: unknown;
+  brand?: unknown;
 }
 
 let cachedAiClient: { apiKey: string; client: GoogleGenAI } | null = null;
@@ -252,13 +336,14 @@ function mapFriendlyError(err: unknown): { status: number; message: string } {
 async function openModelStream(
   ai: GoogleGenAI,
   contents: string,
+  systemInstruction: string,
   abortSignal: AbortSignal
 ) {
   return ai.models.generateContentStream({
     model: MODEL_ID,
     contents,
     config: {
-      systemInstruction: SYSTEM_INSTRUCTION,
+      systemInstruction,
       thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
       abortSignal,
     },
@@ -293,6 +378,8 @@ async function startServer() {
     }
 
     const history = sanitizeHistory(body.history);
+    const brand = sanitizeBrand(body.brand);
+    const systemInstruction = buildSystemInstruction(brand);
     const promptText = buildPromptWithContext(problem, history, isFollowUp);
 
     res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
@@ -345,7 +432,12 @@ async function startServer() {
       }, timeoutsMs[attempt]);
 
       try {
-        const stream = await openModelStream(ai, promptText, controller.signal);
+        const stream = await openModelStream(
+          ai,
+          promptText,
+          systemInstruction,
+          controller.signal
+        );
 
         for await (const chunk of stream) {
           if (clientClosed) {
