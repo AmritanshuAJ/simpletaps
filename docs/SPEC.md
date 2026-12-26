@@ -6,7 +6,7 @@ Simple solutions to your everyday phone problems.
 The user types a tech problem in their own words (possibly frustrated, vague, jargon-free). The app returns one simple fix as a short numbered list of plain-language steps. Users are non-technical people, for example parents and grandparents who currently call a family member for help.
 
 ## Scope and output rules: see the prompt file
-The scope (Android only, seven categories, out-of-scope handling) and the output rules (one fix at a time, step format, plain words, closing line, forbidden suggestions) live **only** in `prompts/`. Current version in the app: **v3.4** (`prompts/v3.4.txt`), run 2026-12-11, no fails (tag `v3.4` in GitHub once created). Earlier versions: `v1.txt`, `v2.txt`, `v3.txt`, `v3.1.txt`, `v3.2.txt`, `v3.3.txt`. Prompt tuning paused at v3.4 for the real-phone check. That check (2026-12-19) found label mismatches, so a v4 is planned in `test-runs/real-phone-check-2026-12-19.md`. A Samsung-label experiment followed on 2026-12-23 (`test-runs/brand-experiment-2026-12-23.md`); its line was a test only and is not part of v3.4.
+The scope (Android only, seven categories, out-of-scope handling) and the output rules (one fix at a time, step format, plain words, closing line, forbidden suggestions) live **only** in `prompts/`. Current version in the app: **v4.2** (`prompts/v4.2.txt`, with `prompts/brands/samsung-v4.1.txt` for Samsung and `prompts/brands/other-brand.txt` for other listed brands), retested 2026-12-25 on a few cases, not a full run. Frozen for tester sessions. Last full run: **v3.4**, 2026-12-11, no fails. Earlier versions: `v1.txt`, `v2.txt`, `v3.txt`, `v3.1.txt`, `v3.2.txt`, `v3.3.txt`. Prompt tuning paused at v3.4 for the real-phone check. That check (2026-12-19) found label mismatches, so a v4 is planned in `test-runs/real-phone-check-2026-12-19.md`. A Samsung-label experiment followed on 2026-12-23 (`test-runs/brand-experiment-2026-12-23.md`); its line was a test only and is not part of v3.4.
 
 - These are the parts that change as I talk to Google AI Studio, so they are not copied here. A copy would drift out of date.
 - The text in `server.ts` must match the current prompt file exactly.
@@ -54,11 +54,6 @@ Installing, downloading or updating apps (decided 2026-12-08): the app never gui
 ## Working rules for the AI builder
 These rules are given to the AI builder at the start of each session by pasting them into the AI Studio chat.
 - One change per request. Say what changed and in which files.
-- Do not add features or dependencies that were not asked for.
-- Do not change the model, timeouts or fallback behaviour unless asked. Report problems you see.
-- Never put keys, tokens or webhook URLs in committed code. Use placeholders.
-- When you say something is fixed or verified, say how you checked it. If you did not run it, say so.
-- Do not call a build ready until the dev server is running and the preview loads.
 - Do not add features or dependencies that were not asked for.
 - Do not change the model, timeouts or fallback behaviour unless asked. Report problems you see.
 - Never put keys, tokens or webhook URLs in committed code. Use placeholders.
