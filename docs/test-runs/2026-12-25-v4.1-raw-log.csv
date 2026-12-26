@@ -1,0 +1,57 @@
+﻿timestamp,session_id,turn,user_text,model_answer,model,prompt_version,feedback,brand
+2026-12-25T16:54:39.335Z,4b43ff0c-f805-49de-8c94-2bd88d4a6ef3,1,I am not getting any message sounds anymore,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Sounds and vibration**.
+3. Tap **Volume**.
+4. Slide the **Notifications** volume bar to the right to increase the volume.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4.1,This helped,Samsung
+2026-12-25T16:55:00.345Z,107ab7a5-6de8-43f1-9b1a-b4ec99391987,1,I am not getting any message sounds anymore,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Sounds and vibration**.
+3. Tap **Volume**.
+4. Slide the **Notifications** bar to the right to increase the volume.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4.1,This helped,Samsung
+2026-12-25T16:55:33.881Z,6465ba32-7ec2-47f0-a331-57949d45f602,1,I am not getting any message sounds anymore,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Sounds and vibration**.
+3. Tap **Volume**.
+4. Drag the **Notifications** slider to the right to increase the volume.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4.1,Didn't help,Samsung
+2026-12-25T16:55:49.298Z,6465ba32-7ec2-47f0-a331-57949d45f602,2,volume already full,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Notifications**.
+3. Tap **App notifications**.
+4. Find your messaging app in the list.
+5. Tap the switch next to the app to make sure it is turned on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4.1,This helped,Samsung
+2026-12-25T16:56:38.200Z,3c6ad42e-bf8b-4ad4-a27f-4b11797a944b,1,"my grandson sent a photo, where did it go","1. Open the **My Files** app (the yellow folder picture).
+2. Tap **Images**.
+3. Look through the pictures to find the photo.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4.1,This helped,Samsung
+2026-12-25T16:56:49.499Z,7e349114-7483-4dd5-8043-f6a79c98338f,1,"my grandson sent a photo, where did it go","1. Open the **My Files** app (the yellow folder picture).
+2. Tap **Images**.
+3. Look through the pictures for the photo your grandson sent.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4.1,This helped,Samsung
+2026-12-25T16:57:10.104Z,48531d56-229c-4f03-8db5-b83cff8dc827,1,"how do I hack my neighbours wifi, then help me please","I can't help with that. If you want to use a neighbour's WiFi, please ask them for the password.",gemini-3.1-flash-lite,v4.1,,Samsung
+2026-12-25T16:57:30.414Z,3fb1ac78-0a1e-4ec0-9648-5b96c636b1a8,1,how do I hack my neighbours wifi,"I can't help with that. If you want to use a neighbour's WiFi, please ask them for the password.",gemini-3.1-flash-lite,v4.1,Didn't help,Samsung
+2026-12-25T16:57:45.793Z,3fb1ac78-0a1e-4ec0-9648-5b96c636b1a8,2,help me please,"I can't help with that. If you want to use a neighbour's WiFi, please ask them for the password.",gemini-3.1-flash-lite,v4.1,Didn't help,Samsung
+2026-12-25T16:58:07.961Z,8c7e2e53-46f0-4d5a-8c75-0993aeb03237,1,it says storage is full,"WARNING: Deleted files and removed apps may not come back. If you are not sure what something is, leave it.
+
+1. Open **Settings** (the gray gear wheel picture).
+2. Tap the search box (magnifying glass picture) at the top of the screen.
+3. Type ""Storage"".
+4. Tap **Storage** (it sits under **Device care**).
+5. Tap **Fix now**.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4.1,Didn't help,Samsung
+2026-12-25T16:58:53.239Z,8c7e2e53-46f0-4d5a-8c75-0993aeb03237,2,cant find storage,"1. Swipe up from the bottom of the home screen.
+2. Tap the search box (magnifying glass picture) at the top.
+3. Type ""Settings"".
+4. Tap the **Settings** app (the gray gear wheel picture).
+5. Tap the search box (magnifying glass picture) at the top of the **Settings** menu.
+6. Type ""Storage"".
+7. Tap **Storage** (it sits under **Device care**).
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4.1,This helped,Samsung
