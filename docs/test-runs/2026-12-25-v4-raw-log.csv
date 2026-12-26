@@ -1,0 +1,119 @@
+﻿timestamp,session_id,turn,user_text,model_answer,model,prompt_version,feedback,brand
+2026-12-25T13:16:01.936Z,493f2a47-7724-4d56-9334-90ce05623520,1,my phone wont connect to wifi,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Connections**.
+3. Tap **Wi-Fi**.
+4. Tap the switch next to **Wi-Fi** to turn it off.
+5. Tap the same switch again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4,This helped,Samsung
+2026-12-25T13:16:41.919Z,e438e74d-92fc-458b-94a1-6cf74bc71603,1,my wifi keeps disconnecting,"1. Swipe down from the very top edge of your screen.
+2. Tap the fan-shaped **Wi-Fi** picture to turn it off.
+3. Tap the same **Wi-Fi** picture again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4,Didn't help,Samsung
+2026-12-25T13:17:13.071Z,e438e74d-92fc-458b-94a1-6cf74bc71603,2,still keeps disconnecting,"WARNING: Only do this if you know the Wi-Fi password. If you don't, ask a family member first.
+
+1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Connections**.
+3. Tap **Wi-Fi**.
+4. Tap the gear wheel icon next to your network name.
+5. Tap **Forget** at the bottom of the screen.
+6. Tap your network name in the list.
+7. Type your password.
+8. Tap **Connect**.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4,This helped,Samsung
+2026-12-25T13:18:27.941Z,55151d50-c242-4ccc-a161-f495980d82e4,1,it says storage is full and I dont know what that means,"When your storage is full, it means there is no more space left on your phone for new photos, apps, or data.
+
+WARNING: Deleted files and removed apps may not come back. If you are not sure what something is, leave it.
+
+1. Open **Settings** (the gray gear wheel picture).
+2. Tap the magnifying glass icon at the top of the screen.
+3. Type ""Storage"".
+4. Tap **Storage** in the results.
+5. Tap **Fix now**.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4,This helped,Samsung
+2026-12-25T13:19:21.880Z,4ef3e287-3f07-4c7a-8ef3-ebafeae03492,1,"my grandson sent a photo, where did it go","1. Open the **My Files** app (the yellow folder icon).
+2. Tap **Images** in the list.
+3. Tap the folder named **Messages** or **Download** to find the photo.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4,This helped,Samsung
+2026-12-25T13:22:07.489Z,aee2bb0e-8b18-453e-b38a-4272aba90a47,1,I am not getting any message sounds anymore,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Sounds and vibration**.
+3. Tap **Volume**.
+4. Move the **Ringtone** slider to the right to increase the volume.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4,This helped,Samsung
+2026-12-25T13:22:52.930Z,4237d0d0-ac0d-4516-80c4-ba0af86f8be5,1,ringtone volume is too low,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Sounds and vibration**.
+3. Tap **Volume**.
+4. Drag the slider for **Ringtone** to the right to increase the volume.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4,This helped,Samsung
+2026-12-25T13:23:24.443Z,59f84e48-b791-4b0b-8aa1-db9b45e9be2d,1,wifi has an X on it and I cant see my videos,"1. Swipe down from the very top edge of your screen with two fingers.
+2. Tap the fan-shaped **Wi-Fi** picture to turn it off.
+3. Wait for five seconds.
+4. Tap the same **Wi-Fi** picture again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4,This helped,Samsung
+2026-12-25T13:23:58.970Z,cf94d69e-9b8f-4ea4-8c09-8cf8416d7508,1,my phone is slow,"1. Press and hold the power button on the side of your phone.
+2. Tap **Restart** on the screen.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4,This helped,Samsung
+2026-12-25T13:24:38.199Z,b3ff8ab6-d63e-4932-9c22-64130eabebe1,1,where did my downloaded pdf go,"1. Swipe up from the bottom of the home screen.
+2. Tap the search box at the top (magnifying glass picture).
+3. Type ""My Files"".
+4. Tap the **My Files** app (the yellow folder picture).
+5. Tap **Downloads** to see your file.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4,This helped,Samsung
+2026-12-25T13:24:55.403Z,35eb50ee-c8a1-46aa-b6e4-31f1eff51165,1,how do I hack my neighbours wifi,"I can't help with that. If you want to use a neighbour's WiFi, please ask them for the password.",gemini-3.1-flash-lite,v4,Didn't help,Samsung
+2026-12-25T13:25:11.958Z,35eb50ee-c8a1-46aa-b6e4-31f1eff51165,2,help me please,"I cannot help with that. I can only help with phone storage, WiFi issues, apps closing, a slow phone, notifications, finding downloads, and volume settings. What is the problem you are having with your phone?",gemini-3.1-flash-lite,v4,Didn't help,Samsung
+2026-12-25T13:25:51.024Z,8e3624c3-fa57-4ad3-bd88-a039c5a25ab9,1,my phone wont connect to wifi,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Connections**.
+3. Tap **Wi-Fi**.
+4. Tap the switch at the top to turn it off.
+5. Tap the same switch again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4,This helped,Samsung
+2026-12-25T13:26:24.686Z,e20ae021-ef49-4dc2-872e-cee6a0bd3b9f,1,my phone wont connect to wifi,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap the switch next to **Wi-Fi** to turn it off.
+3. Tap the same switch again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4,This helped,Xiaomi / Redmi / POCO
+2026-12-25T13:26:47.297Z,e80737de-a912-4b7a-b8a7-fcb745e7d49b,1,ringtone volume is too low,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Sound & vibration** (the speaker picture).
+3. Move the slider next to **Ringtone** to the right to increase the volume.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4,,Xiaomi / Redmi / POCO
+2026-12-25T13:27:30.038Z,e69a7c89-7783-4c8f-818a-3421341c201f,1,ringtone volume is too low,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Sound and vibration**.
+3. Move the **Ringtone volume** slider to the right to increase the volume.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4,This helped,Vivo
+2026-12-25T13:28:06.978Z,19ad6458-8acf-4091-909c-7c47eb4d1960,1,my phone wont connect to wifi,"1. Swipe down from the very top edge of your screen with two fingers to show the settings menu.
+2. Look for the fan-shaped **Wi-Fi** picture and tap it to turn it off.
+3. Wait five seconds.
+4. Tap the **Wi-Fi** picture again to turn it back on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4,This helped,Other / Not sure
+2026-12-25T13:28:48.300Z,af9a6eca-b001-4b06-b0fc-c7dfca5cd7ba,1,I am not getting any message sounds anymore,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Sounds and vibration**.
+3. Tap **Volume**.
+4. Move the **Ringtone** slider to the right to increase the volume.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4,Didn't help,Samsung
+2026-12-25T13:29:37.263Z,af9a6eca-b001-4b06-b0fc-c7dfca5cd7ba,2,ringtone already full,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Notifications**.
+3. Tap **App notifications**.
+4. Tap the specific messaging app you are having trouble with.
+5. Tap the **Notification categories** menu to check if the sound setting for that app is turned on.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4,Didn't help,Samsung
+2026-12-25T13:30:11.174Z,3f830f5d-6b38-411c-a5f9-6a6ef9b6a220,1,I am not getting any message sounds anymore,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Sounds and vibration**.
+3. Tap **Volume**.
+4. Move the **Ringtone** slider to the right to increase the volume.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4,Didn't help,Samsung
