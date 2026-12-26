@@ -26,7 +26,7 @@ The scope (Android only, seven categories, out-of-scope handling) and the output
 - An error message that says what to do next.
 - "Download log" and "Clear log" hidden from testers.
 - Large text, high contrast and big tap targets checked at phone width.
-- One-tap phone-brand picker, sent with every request (decided 2026-12-23): Samsung, Google Pixel, Xiaomi / Redmi / POCO, Vivo, Oppo, Realme, OnePlus, Motorola, Other / Not sure. "Other / Not sure" sends no brand.
+- One-tap phone-brand picker, sent with every request (decided 2026-12-23): Samsung, Google Pixel, Xiaomi / Redmi / POCO, Vivo, Oppo, Realme, OnePlus, Motorola, Nothing / CMF, Other / Not sure. "Other / Not sure" sends no brand. The app shows brand names only. Which brands are checked is recorded here, not shown to users: **checked:** Samsung (one phone, Galaxy F23, Android 14); **not checked:** all the others.
 - Warnings shown in a red box with a caution mark and the word "Warning".
 
 ## Follow-up behaviour (harness)
@@ -54,6 +54,11 @@ Installing, downloading or updating apps (decided 2026-12-08): the app never gui
 ## Working rules for the AI builder
 These rules are given to the AI builder at the start of each session by pasting them into the AI Studio chat.
 - One change per request. Say what changed and in which files.
+- Do not add features or dependencies that were not asked for.
+- Do not change the model, timeouts or fallback behaviour unless asked. Report problems you see.
+- Never put keys, tokens or webhook URLs in committed code. Use placeholders.
+- When you say something is fixed or verified, say how you checked it. If you did not run it, say so.
+- Do not call a build ready until the dev server is running and the preview loads.
 - Do not add features or dependencies that were not asked for.
 - Do not change the model, timeouts or fallback behaviour unless asked. Report problems you see.
 - Never put keys, tokens or webhook URLs in committed code. Use placeholders.
