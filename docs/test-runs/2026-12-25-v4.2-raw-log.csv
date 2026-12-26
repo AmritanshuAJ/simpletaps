@@ -1,0 +1,33 @@
+﻿timestamp,session_id,turn,user_text,model_answer,model,prompt_version,feedback,brand
+2026-12-25T17:04:54.339Z,b42ba07c-0f66-4397-9898-cead9bad4ffa,1,I am not getting any message sounds anymore,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Sounds and vibration**.
+3. Tap **Volume**.
+4. Slide the **Notifications** bar to the right to increase the volume.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4.2,Didn't help,Samsung
+2026-12-25T17:05:13.933Z,b42ba07c-0f66-4397-9898-cead9bad4ffa,2,volume already full,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Notifications**.
+3. Tap **App notifications**.
+4. Tap the messaging app you are having trouble with.
+5. If the switch next to the name is grey, tap it once.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4.2,This helped,Samsung
+2026-12-25T17:06:12.343Z,d2d326d1-c3e0-4bd8-9b5e-23f930a63068,1,I am not getting any message sounds anymore,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Sounds and vibration**.
+3. Tap **Volume**.
+4. Slide the **Notifications** bar to the right to increase the volume.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4.2,This helped,Samsung
+2026-12-25T17:06:33.434Z,f1401dcd-6977-4544-b27b-af989fbbeef1,1,I am not getting any message sounds anymore,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Sounds and vibration**.
+3. Tap **Volume**.
+4. Slide the **Notifications** circle to the right to increase the volume.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4.2,Didn't help,Samsung
+2026-12-25T17:06:56.779Z,f1401dcd-6977-4544-b27b-af989fbbeef1,2,volume already full,"1. Open **Settings** (the gray gear wheel picture).
+2. Tap **Notifications**.
+3. Tap **App notifications**.
+4. Find the messaging app you are using in the list.
+5. If the switch next to the name is grey, tap it once. If it is coloured, leave it.
+
+If this didn't work or your screen looks different, tap 'Didn't help' and tell me what you saw.",gemini-3.1-flash-lite,v4.2,This helped,Samsung
