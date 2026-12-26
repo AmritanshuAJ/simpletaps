@@ -9,7 +9,7 @@
 | Android version | 14 (Samsung's One UI) |
 | Language | English |
 | Who checked | Me, following each answer literally, step by step |
-| Log | `2026-12-19-phone-check-raw-log.csv` (13 rows, 12 sessions, 13:14 to 13:45 UTC, all `v3.4`, all `gemini-3.1-flash-lite`) |
+| Log | `2026-12-19-real-phone-check-raw-log.csv` (13 rows, 12 sessions, 13:14 to 13:45 UTC, all `v3.4`, all `gemini-3.1-flash-lite`) |
 
 One phone, one tester, one Android version. Treat the results as strong evidence for this phone and a sample of one for the rest.
 
